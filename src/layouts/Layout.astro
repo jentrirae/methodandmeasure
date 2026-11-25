@@ -1,18 +1,24 @@
 ---
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import Seo from "../components/Seo.astro";
+import OrganizationSchema from "../components/OrganizationSchema.astro";
 import { navLinks } from "../lib/nav";
 
 interface Props {
 	title: string;
 	description?: string;
 	showHeaderInquiry?: boolean;
+	ogImage?: string;
+	noindex?: boolean;
 }
 
 const {
 	title,
 	description = "Systems that simplify. Strategy that scales.",
 	showHeaderInquiry = false,
+	ogImage,
+	noindex = false,
 } = Astro.props;
 ---
 
@@ -25,7 +31,8 @@ const {
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
+		<Seo title={title} description={description} image={ogImage} noindex={noindex} />
+		<OrganizationSchema />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -116,6 +123,20 @@ const {
 									<rect x="3" y="3" width="18" height="18" rx="4" />
 									<circle cx="12" cy="12" r="4" />
 									<circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+								</svg>
+							</a>
+							<a
+								href="https://www.etsy.com/shop/methodandmeasure"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Method & Measure shop on Etsy"
+								class="p-3 text-brand-cream/70 transition-colors hover:text-brand-cream"
+							>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-5 w-5">
+									<path d="M4 4h14v4" />
+									<path d="M4 4v16h14v-4" />
+									<path d="M4 12h8" />
+									<path d="M12 9v6" />
 								</svg>
 							</a>
 							<a

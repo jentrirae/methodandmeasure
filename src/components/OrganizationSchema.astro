@@ -1,0 +1,40 @@
+---
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	"@id": "https://methodandmeasure.com/#business",
+	name: "Method & Measure",
+	url: "https://methodandmeasure.com",
+	email: "hello@methodandmeasure.com",
+	telephone: "+1-952-479-0665",
+	description:
+		"Business setup, operations support, and bookkeeping for new and growing businesses.",
+	founder: {
+		"@type": "Person",
+		name: "Jentri Rae Alderdyce",
+		jobTitle: "Operations Specialist",
+	},
+	areaServed: [
+		{ "@type": "State", name: "Iowa" },
+		{ "@type": "Country", name: "United States" },
+	],
+	priceRange: "$350-$960/month",
+	knowsAbout: [
+		"bookkeeping",
+		"QuickBooks setup",
+		"QuickBooks cleanup",
+		"business registration",
+		"standard operating procedures",
+		"restaurant cost control",
+		"inventory and recipe costing",
+		"operations management",
+	],
+	sameAs: [
+		"https://www.instagram.com/methodandmeasureco/",
+		"https://www.pinterest.com/methodandmeasure/",
+		"https://www.etsy.com/shop/methodandmeasure",
+	],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
