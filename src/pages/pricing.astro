@@ -1,95 +1,167 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-const packages = [
+const retainers = [
+	{ hours: "5 Hours / Month", price: "$190", copy: "A few recurring tasks off your plate." },
+	{ hours: "10 Hours / Month", price: "$350", copy: "Light, steady support." },
+	{ hours: "20 Hours / Month", price: "$660", copy: "Regular operational or bookkeeping needs." },
+	{ hours: "30 Hours / Month", price: "$960", copy: "Consistent, hands-on support." },
+];
+
+const resets = [
 	{
-		hours: "10 Hours / Month",
-		price: "$350",
-		copy: "For businesses that need light, steady support.",
+		title: "Inbox and calendar reset",
+		price: "$175",
+		copy: "One inbox and one calendar, up to 5 hours of work, with a one-page guide to the new setup. Anything larger is quoted.",
 	},
 	{
-		hours: "20 Hours / Month",
-		price: "$660",
-		copy: "For businesses with regular, ongoing operational or bookkeeping needs.",
+		title: "Bookkeeping cleanup",
+		price: "From $350",
+		copy: "Quoted by how many months are behind.",
 	},
 	{
-		hours: "30 Hours / Month",
-		price: "$960",
-		copy: "For businesses that need consistent, hands-on support.",
+		title: "Larger resets",
+		price: "Quoted after scoping",
+		copy: "",
 	},
 ];
 
-const policies = [
-	"Retainers are billed in advance on the 1st of each month.",
-	"Unused hours roll over for one month.",
-	"Fixed-price projects require a 50% deposit to begin.",
-	"Book implementation within 30 days of an audit and the audit fee is credited toward the project.",
+const tasks = [
+	{
+		title: "One process documented as an SOP",
+		price: "$150",
+		copy: "One process of up to 20 steps, built from one call or recording of up to 45 minutes, with one round of revisions.",
+	},
+	{
+		title: "Anything else",
+		price: "Quoted per task",
+		copy: "Such as a QuickBooks setup or a handbook section.",
+	},
 ];
+
+const cardClass = "flex flex-col gap-2 border border-brand-border bg-brand-cream p-6";
+const cardTitleClass = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
+const bodyClass = "font-sans text-sm leading-relaxed text-brand-muted";
+const linkClass =
+	"text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted";
 ---
 
-<Layout title="Pricing — Method & Measure" description="Rates for ongoing operations support, bookkeeping, and scoped projects.">
+<Layout
+	title="Pricing — Method & Measure"
+	description="Monthly operations support from $190, fixed-price resets and one-off tasks. Every engagement starts with a free 20-minute call."
+>
 	<main>
 		<section class="mx-auto max-w-7xl px-6 pt-12 pb-10 lg:px-8 lg:pt-16 lg:pb-12">
 			<p class="text-brand-muted font-sans text-xs tracking-editorial uppercase">PRICING</p>
 			<h1 class="mt-3 max-w-xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">
-				Clear rates, set upfront.
+				Three ways to work with me.
 			</h1>
 			<p class="mt-4 max-w-lg font-sans text-sm leading-relaxed text-brand-muted">
-				Ongoing support and bookkeeping are billed as a monthly retainer. Projects are scoped first,
-				then quoted.
+				Every engagement starts with a free 20-minute call and a written scope.
 			</p>
 		</section>
 
 		<section class="bg-brand-card py-12 border-y border-brand-border">
 			<div class="mx-auto max-w-7xl px-6 lg:px-8">
-				<div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+				<!-- 01 / Ongoing support -->
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-muted">01 /</span>
+					</div>
+					<div class="lg:col-span-11">
+						<h2 class={cardTitleClass}>Ongoing support</h2>
+						<p class={`mt-3 max-w-2xl ${bodyClass}`}>
+							A set block of hours each month for the work that keeps a business running: inbox and
+							calendar, vendor follow-up, bookkeeping, documentation. Hours can cover your own admin
+							too, including your calendar, appointments and household paperwork.
+						</p>
+						<p class="mt-4 font-serif text-xl text-brand-black">Starting at $190 a month.</p>
+					</div>
+				</div>
+
+				<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
 					{
-						packages.map((pkg) => (
-							<div class="flex flex-col gap-2 border border-brand-border bg-brand-cream p-6">
-								<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">
-									{pkg.hours}
-								</h2>
+						retainers.map((pkg) => (
+							<div class={cardClass}>
+								<h3 class={cardTitleClass}>{pkg.hours}</h3>
 								<p class="font-serif text-3xl text-brand-black">{pkg.price}</p>
-								<p class="font-sans text-sm leading-relaxed text-brand-muted">{pkg.copy}</p>
+								<p class={bodyClass}>{pkg.copy}</p>
 							</div>
 						))
 					}
 				</div>
-				<p class="mt-4 font-sans text-sm leading-relaxed text-brand-muted">
-					Additional hours are billed at $35/hour.
+				<p class={`mt-4 ${bodyClass}`}>
+					Introductory rates, held for 12 months for anyone who starts by March 31, 2027.
+				</p>
+				<p class={`mt-2 ${bodyClass}`}>
+					Additional hours are billed at your plan's hourly rate plus $5. Unused hours roll over one
+					month. Retainers are billed in advance on the 1st.
 				</p>
 
-				<div class="mt-10 grid grid-cols-1 gap-10 border-t border-brand-border pt-10 md:grid-cols-2">
-					<div>
-						<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">
-							Scoped Projects
-						</h2>
-						<p class="mt-3 font-sans text-sm leading-relaxed text-brand-muted">
-							Audits, systems setup, SOPs, and other one-time projects are quoted after scoping —
-							based on what the work actually requires.
-						</p>
+				<!-- 02 / The reset -->
+				<div class="mt-12 grid grid-cols-1 gap-4 border-t border-brand-border pt-12 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-muted">02 /</span>
 					</div>
-
-					<div>
-						<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">
-							Billing Policies
-						</h2>
-						<ul class="mt-3 flex flex-col gap-2 font-sans text-sm leading-relaxed text-brand-muted list-disc pl-5">
-							{policies.map((policy) => <li>{policy}</li>)}
-						</ul>
+					<div class="lg:col-span-11">
+						<h2 class={cardTitleClass}>The reset</h2>
+						<p class={`mt-3 max-w-2xl ${bodyClass}`}>
+							For a backlog. Books that are months behind, an inbox that got away from you, a system
+							that stopped working. I scope it, quote a fixed price and finish it.
+						</p>
 					</div>
 				</div>
 
-				<p class="mt-10 font-sans text-xs leading-relaxed text-brand-muted border-t border-brand-border pt-6">
-					Legal and tax decisions are made with your CPA or attorney — Method &amp; Measure builds the
-					systems around them.
-				</p>
+				<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+					{
+						resets.map((item) => (
+							<div class={cardClass}>
+								<h3 class={cardTitleClass}>{item.title}</h3>
+								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
+								{item.copy && <p class={bodyClass}>{item.copy}</p>}
+							</div>
+						))
+					}
+				</div>
+
+				<!-- 03 / A la carte -->
+				<div class="mt-12 grid grid-cols-1 gap-4 border-t border-brand-border pt-12 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-muted">03 /</span>
+					</div>
+					<div class="lg:col-span-11">
+						<h2 class={cardTitleClass}>A la carte</h2>
+						<p class={`mt-3 max-w-2xl ${bodyClass}`}>One task with no monthly commitment.</p>
+					</div>
+				</div>
+
+				<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+					{
+						tasks.map((item) => (
+							<div class={cardClass}>
+								<h3 class={cardTitleClass}>{item.title}</h3>
+								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
+								{item.copy && <p class={bodyClass}>{item.copy}</p>}
+							</div>
+						))
+					}
+				</div>
+
+				<div class="mt-10 flex flex-col gap-2 border-t border-brand-border pt-6 font-sans text-xs leading-relaxed text-brand-muted">
+					<p>
+						Fixed-price work starts with a 50% deposit. If you book implementation within 30 days of an
+						audit, the audit fee is credited toward the project.
+					</p>
+					<p>Legal and tax decisions stay with your CPA or attorney. I build the systems around them.</p>
+				</div>
 			</div>
 		</section>
 
 		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
 			<p class="font-sans text-sm leading-relaxed text-brand-muted">
-				Not sure what you need yet? <a href="/#contact" class="text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted">Get in touch</a> and we'll figure out the right fit together.
+				Not sure which fits?{" "}
+				<a href="https://calendar.app.google/xhyUVPpdMsd8taYRA" target="_blank" rel="noopener noreferrer" class={linkClass}>Book a free 20-minute call</a>{" "}
+				or <a href="/#contact" class={linkClass}>send an inquiry</a>.
 			</p>
 		</section>
 	</main>
