@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import ProductCard from "../../components/shop/ProductCard.astro";
 import rateCard from "../../images/shop/rate-card.png";
+import rateCardHourly from "../../images/shop/rate-card-hourly.png";
 import { formatPrice, getProduct, products } from "../../lib/products";
 import { textLink } from "../../lib/links";
 
@@ -48,19 +49,29 @@ const groupLabel = "font-sans text-sm tracking-editorial uppercase text-brand-bl
 					</nav>
 				</div>
 
-				<figure class="bg-brand-olive p-5 sm:p-8 lg:col-span-6">
+				<figure class="bg-brand-olive p-3 sm:p-8 lg:col-span-6">
 					<a href={`/shop/${freelance.slug}`} class="block bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cream">
+						<!-- Phones: a closer crop of the same card, so the rates stay readable. -->
+						<Image
+							src={rateCardHourly}
+							alt="The Hourly Rates block of the printable Rate Card from the worked example: a $98.04 minimum sustainable hourly rate, a $113.12 target rate and a $115.00 rounded client-facing rate"
+							widths={[474]}
+							sizes="100vw"
+							class="w-full sm:hidden"
+							loading="eager"
+						/>
 						<Image
 							src={rateCard}
 							alt="The printable Rate Card from the worked example: a $98.04 minimum sustainable hourly rate, a $113.12 target rate, a $115.00 rounded client-facing rate, revenue targets and three retainer packages"
 							widths={[480, 830]}
 							sizes="(min-width: 1024px) 540px, 100vw"
-							class="w-full"
+							class="hidden w-full sm:block"
 							loading="eager"
 						/>
 					</a>
-					<figcaption class="mt-4 font-sans text-xs leading-relaxed text-brand-cream/85">
-						The printable Rate Card from the {freelance.name}, shown with the worked example that comes in the download.
+					<figcaption class="mt-3 px-2 pb-1 font-sans text-xs leading-relaxed text-brand-cream/85 sm:mt-4 sm:px-0 sm:pb-0">
+						<span class="sm:hidden">The hourly rates on the printable Rate Card</span><span class="hidden sm:inline">The printable Rate Card</span>{" "}
+						from the {freelance.name}, shown with the worked example that comes in the download.
 					</figcaption>
 				</figure>
 			</div>
