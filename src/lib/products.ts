@@ -483,12 +483,12 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 		related: ["food-cost-calculator", "food-cost-calculator-pro"],
 		deliveryNote: SETUP_NOTE,
 		alts: [
-			"Send me your menu, get it costed: five business days turnaround, covers up to 40 recipes, workbook plus summary",
+			"Send me your menu, get it costed: five business days turnaround, covers up to 40 recipes, and you receive a completed Pro workbook plus cost notes",
 			"The workbook is the easy part; getting your numbers into it is not. This is the version where the template does not sit empty",
 			"What you send me: your ingredient costs, your recipes with quantities, and anything else that affects the numbers",
 			"You get the Pro edition, not a stripped-down version: the Menu Engineering tab ranking dishes by what they bring in",
 			"The Menu Pricing tab showing cost per portion, food cost percentage and a suggested price for every dish",
-			"How it works: order and send your numbers, I build it, you get it back. Up to 40 recipes and 150 ingredients, in Excel and Google Sheets",
+			"How it works: order and email your costs and recipes to hello@methodandmeasure.com, I build it, and you get back a completed Pro workbook with cost notes. Up to 40 recipes and 150 ingredients, in Excel and Google Sheets",
 			"Built for restaurants, cafes, food trucks, bakeries and caterers",
 		],
 		description: `Send me your menu. Get it back costed.
@@ -570,12 +570,12 @@ QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure 
 		related: ["bar-pour-cost-calculator", "cocktail-batch-builder-pro"],
 		deliveryNote: SETUP_NOTE,
 		alts: [
-			"Send me your bar, get it costed: five business days turnaround, covers up to 40 drinks, workbook plus summary",
+			"Send me your bar, get it costed: five business days turnaround, covers up to 40 drinks, and you receive a completed Pro workbook plus cost notes",
 			"You know your pour cost is off but not which drink is doing it. Finding out means costing every spec against every bottle price",
 			"What you send me: your bottle and keg costs, your drink specs with quantities, and anything else that affects the numbers",
 			"You get the Pro edition, not a stripped-down version, including the Drink Batch Builder scaling a cocktail for service",
 			"The Drink Pricing tab showing cost per drink, pour cost percentage and a suggested price for every pour",
-			"How it works: order and send your numbers, I build it, you get it back. Up to 40 drinks and 150 inventory items, in Excel and Google Sheets",
+			"How it works: order and email your bottle costs and specs to hello@methodandmeasure.com, I build it, and you get back a completed Pro workbook with cost notes. Up to 40 drinks and 150 inventory items, in Excel and Google Sheets",
 			"Built for cocktail bars, restaurants, pubs and taprooms, bar managers and beverage directors",
 		],
 		description: `Send me your bar. Get it back costed.
