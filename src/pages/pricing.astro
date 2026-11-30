@@ -1,11 +1,22 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import founderDesk from "../images/mm-founder-desk.png";
+import {
+	BOOKING_LABEL,
+	BOOKING_URL,
+	INQUIRY_URL,
+	primaryButton,
+	primaryButtonOnForest,
+	textLink,
+} from "../lib/links";
 
-const retainers = [
-	{ hours: "5 Hours / Month", price: "$190", copy: "A few recurring tasks off your plate." },
-	{ hours: "10 Hours / Month", price: "$350", copy: "Light, steady support." },
-	{ hours: "20 Hours / Month", price: "$660", copy: "Regular operational or bookkeeping needs." },
-	{ hours: "30 Hours / Month", price: "$960", copy: "Consistent, hands-on support." },
+// Published plans. The hourly figure is the plan price divided by its hours.
+const plans = [
+	{ hours: 5, price: 190, copy: "A few recurring tasks off your plate." },
+	{ hours: 10, price: 350, copy: "Light, steady support." },
+	{ hours: 20, price: 660, copy: "Regular operational or bookkeeping needs." },
+	{ hours: 30, price: 960, copy: "Consistent, hands-on support." },
 ];
 
 const resets = [
@@ -28,138 +39,249 @@ const projects = [
 		copy: "Walk me through a process, and I'll turn it into a step-by-step guide your team can follow. Covers up to 20 steps, one call or recording of up to 45 minutes, and one round of revisions.",
 	},
 	{
+		title: "Business setup",
+		price: "Quoted by project",
+		copy: "Registration, EIN and DBA, business banking, QuickBooks setup, client contracts, and the first systems you'll run on, done in the right order.",
+	},
+	{
+		title: "Brand and website design",
+		price: "Quoted by project",
+		copy: "Logos, brand kits, and websites for businesses getting started or ready for a refresh. I can build one piece or put the whole set together. We’ll agree on the scope and price before we begin.",
+		example: true,
+	},
+	{
 		title: "Custom operations work",
 		price: "Quoted by project",
 		copy: "Need your QuickBooks account set up or a section of your team handbook written? Tell me what you need, and I'll lay out the scope and price before we begin.",
 	},
 ];
 
-const cardClass = "flex flex-col gap-2 border border-brand-border bg-brand-cream p-6";
-// Paired cards (sections 02 and 03): subgrid rows keep titles, prices and copy aligned across a row.
-const pairGridClass = "mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:gap-x-8";
-const pairCardClass = "grid grid-rows-subgrid row-span-3 gap-2 content-start border border-brand-border bg-brand-cream p-6";
-const cardTitleClass = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
-const bodyClass = "font-sans text-sm leading-relaxed text-brand-muted";
-const linkClass =
-	"text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted";
+const palette = [
+	{ name: "Dark Charcoal", hex: "#1C1B19" },
+	{ name: "Ivory", hex: "#F5F1EA" },
+	{ name: "Muted Forest", hex: "#465246" },
+	{ name: "Taupe", hex: "#CFC8BE" },
+	{ name: "Light Stone", hex: "#E6E2DA" },
+];
+
+const sectionLabel = "font-sans text-sm tracking-editorial uppercase font-medium";
+const cardTitle = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
+const body = "font-sans text-sm leading-relaxed text-brand-black/80";
+// Paired cards: subgrid rows keep titles, prices and copy aligned across a row.
+const pairCard = "grid grid-rows-subgrid row-span-3 gap-2 content-start border border-brand-border p-6";
+// Offsets card grids to line up with the section text, past the "01 /" column.
+const indent = "lg:ml-[calc((100%-11*2rem)/12+2rem)]";
 ---
 
 <Layout
 	title="Pricing — Method & Measure"
 	description="Monthly operations support from $190, fixed-price resets and project work. Every engagement starts with a free 20-minute call."
+	showBooking={true}
 >
 	<main>
-		<section class="mx-auto max-w-7xl px-6 pt-12 pb-10 lg:px-8 lg:pt-16 lg:pb-12">
-			<p class="text-brand-muted font-sans text-xs tracking-editorial uppercase">PRICING</p>
-			<h1 class="mt-3 max-w-xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">
-				Three ways to work with me.
-			</h1>
-			<p class="mt-4 max-w-lg font-sans text-sm leading-relaxed text-brand-muted">
-				Every engagement starts with a free 20-minute call and a written scope.
-			</p>
-		</section>
-
-		<section class="bg-brand-card py-12 border-y border-brand-border">
-			<div class="mx-auto max-w-7xl px-6 lg:px-8">
-				<!-- 01 / Ongoing support -->
-				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
-					<div class="lg:col-span-1">
-						<span class="font-serif text-2xl italic text-brand-muted">01 /</span>
-					</div>
-					<div class="lg:col-span-11">
-						<h2 class={cardTitleClass}>Ongoing support</h2>
-						<p class={`mt-3 max-w-2xl ${bodyClass}`}>
-							A set block of hours each month for the work that keeps a business running: inbox and
-							calendar, vendor follow-up, bookkeeping, documentation. Hours can cover your own admin
-							too, including your calendar, appointments and household paperwork.
-						</p>
-						<p class="mt-4 font-serif text-xl text-brand-black">Starting at $190 a month.</p>
+		<!-- INTRO -->
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-8 lg:px-8 lg:pt-10 lg:pb-10">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+				<div class="lg:col-span-5">
+					<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Pricing</p>
+					<h1 class="mt-3 font-serif text-4xl md:text-5xl text-brand-black leading-tight">Three ways to work with me.</h1>
+					<p class="mt-4 max-w-md font-sans text-base leading-relaxed text-brand-black/80">
+						Monthly support and custom projects start with a free 20-minute call and a written scope.
+					</p>
+					<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+						<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+						<a href={INQUIRY_URL} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or send an inquiry</a>
 					</div>
 				</div>
-
-				<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-					{
-						retainers.map((pkg) => (
-							<div class={cardClass}>
-								<h3 class={cardTitleClass}>{pkg.hours}</h3>
-								<p class="font-serif text-3xl text-brand-black">{pkg.price}</p>
-								<p class={bodyClass}>{pkg.copy}</p>
-							</div>
-						))
-					}
-				</div>
-				<p class={`mt-4 ${bodyClass}`}>
-					Introductory rates, held for 12 months for anyone who starts by March 31, 2027.
-				</p>
-				<p class={`mt-2 ${bodyClass}`}>
-					Additional hours are billed at your plan's hourly rate plus $5. Unused hours roll over one
-					month. Retainers are billed in advance on the 1st.
-				</p>
-
-				<!-- 02 / The reset -->
-				<div class="mt-12 grid grid-cols-1 gap-4 border-t border-brand-border pt-12 lg:grid-cols-12 lg:gap-8">
-					<div class="lg:col-span-1">
-						<span class="font-serif text-2xl italic text-brand-muted">02 /</span>
+				<div class="lg:col-span-7">
+					<div class="aspect-[16/9] overflow-hidden border border-brand-border lg:aspect-[2/1]">
+						<Image
+							src={founderDesk}
+							alt="A laptop, a clipboard of handwritten notes, a ring of keys and a dark green mug on a wooden desk by a window"
+							widths={[480, 800, 1200]}
+							sizes="(min-width: 1024px) 680px, 100vw"
+							class="h-full w-full object-cover object-[65%_88%] lg:object-[50%_85%]"
+							loading="eager"
+						/>
 					</div>
-					<div class="lg:col-span-11">
-						<h2 class={cardTitleClass}>The reset</h2>
-						<p class={`mt-3 max-w-2xl ${bodyClass}`}>
-							For a backlog. Books that are months behind, an inbox that got away from you, a system
-							that stopped working. I scope it, quote a fixed price and finish it.
-						</p>
-					</div>
-				</div>
-
-				<div class={pairGridClass}>
-					{
-						resets.map((item) => (
-							<div class={pairCardClass}>
-								<h3 class={cardTitleClass}>{item.title}</h3>
-								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
-								<p class={bodyClass}>{item.copy}</p>
-							</div>
-						))
-					}
-				</div>
-
-				<!-- 03 / Project work -->
-				<div class="mt-12 grid grid-cols-1 gap-4 border-t border-brand-border pt-12 lg:grid-cols-12 lg:gap-8">
-					<div class="lg:col-span-1">
-						<span class="font-serif text-2xl italic text-brand-muted">03 /</span>
-					</div>
-					<div class="lg:col-span-11">
-						<h2 class={cardTitleClass}>Project work</h2>
-						<p class={`mt-3 max-w-2xl ${bodyClass}`}>
-							For the work you need handled once, without a monthly commitment.
-						</p>
-					</div>
-				</div>
-
-				<div class={pairGridClass}>
-					{
-						projects.map((item) => (
-							<div class={pairCardClass}>
-								<h3 class={cardTitleClass}>{item.title}</h3>
-								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
-								<p class={bodyClass}>{item.copy}</p>
-							</div>
-						))
-					}
-				</div>
-
-				<div class="mt-10 flex flex-col gap-2 border-t border-brand-border pt-6 font-sans text-xs leading-relaxed text-brand-muted">
-					<p>Fixed-price work starts with a 50% deposit.</p>
-					<p>Legal and tax decisions stay with your CPA or attorney. I build the systems around them.</p>
 				</div>
 			</div>
 		</section>
 
+		<!-- 01 / ONGOING SUPPORT -->
+		<section id="ongoing" class="bg-brand-olive text-brand-cream py-12 lg:py-14 scroll-mt-8">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-cream/75">01 /</span>
+					</div>
+					<div class="lg:col-span-6">
+						<h2 class={sectionLabel}>Ongoing support</h2>
+						<p class="mt-3 font-sans text-sm leading-relaxed text-brand-cream/90">
+							A set block of hours each month for the work that keeps a business running: client onboarding,
+							vendor follow-up, invoicing, bookkeeping, payroll, inbox and calendar, and documentation.
+						</p>
+						<p class="mt-2 font-sans text-xs leading-relaxed text-brand-cream/80">
+							Hours can cover your own admin too, including your calendar, appointments and household paperwork.
+						</p>
+					</div>
+					<div class="lg:col-span-5 lg:text-right">
+						<p class="font-serif text-2xl text-brand-cream">Starting at $190 a month.</p>
+					</div>
+				</div>
+
+				<ul class="mt-8 grid grid-cols-1 border-y border-white/25 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						plans.map((plan, i) => (
+							<li
+								class:list={[
+									"grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:block sm:py-6",
+									i > 0 && "border-t border-white/25",
+									i === 1 && "sm:border-t-0",
+									i % 2 === 0 ? "sm:pr-6" : "sm:border-l sm:border-white/25 sm:pl-6",
+									"lg:border-t-0",
+									i === 2 && "lg:border-l lg:border-white/25 lg:pl-6",
+									i > 0 && i < 3 && "lg:pr-6",
+								]}
+							>
+								<h3 class="font-sans text-xs tracking-editorial uppercase text-brand-cream font-medium">{plan.hours} hours / month</h3>
+								<p class="text-right font-serif text-3xl text-brand-cream sm:mt-2 sm:text-left">${plan.price}</p>
+								<p class="col-span-2 font-sans text-sm leading-relaxed text-brand-cream/90 sm:mt-1">{plan.copy}</p>
+								<p class="col-span-2 font-sans text-xs text-brand-cream/80 sm:mt-2">
+									Works out to ${Math.round(plan.price / plan.hours)} an hour
+								</p>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="grid grid-cols-1 divide-y divide-white/25 border-b border-white/25 font-sans text-sm leading-relaxed text-brand-cream/90 md:grid-cols-3 md:divide-x md:divide-y-0">
+					<div class="py-5 md:pr-6">
+						<h3 class="font-medium text-brand-cream">Month to month</h3>
+						<p class="mt-1">
+							Plans run month to month. Introductory rates are held for 12 months for anyone who starts by
+							March 31, 2027. That is a price guarantee, not a 12-month commitment.
+						</p>
+					</div>
+					<div class="py-5 md:px-6">
+						<h3 class="font-medium text-brand-cream">Billing</h3>
+						<p class="mt-1">
+							Retainers are billed in advance on the 1st. Unused hours roll over one month. Additional hours
+							are billed at your plan's effective hourly rate plus $5.
+						</p>
+					</div>
+					<div class="py-5 md:pl-6">
+						<h3 class="font-medium text-brand-cream">Bookkeeping</h3>
+						<p class="mt-1">
+							Monthly bookkeeping can be covered by ongoing support. The work comes out of your plan's hours like
+							anything else I handle for you.
+						</p>
+					</div>
+				</div>
+
+				<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+					<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButtonOnForest}>{BOOKING_LABEL}</a>
+					<a
+						href="/operations-support"
+						class="font-sans text-xs uppercase tracking-editorial text-brand-cream border-b border-brand-cream pb-0.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+					>
+						How ongoing support works →
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 02 / THE RESET -->
+		<section id="reset" class="py-12 lg:py-14 scroll-mt-8">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-olive">02 /</span>
+					</div>
+					<div class="lg:col-span-11">
+						<h2 class={`${sectionLabel} text-brand-black`}>The reset</h2>
+						<p class={`mt-3 max-w-2xl ${body}`}>
+							For a backlog. Books that are months behind, an inbox that got away from you, a system that stopped
+							working. I scope it, quote a fixed price and finish it.
+						</p>
+					</div>
+				</div>
+				<div class={`mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:gap-x-8 ${indent}`}>
+					{
+						resets.map((item) => (
+							<div class={`${pairCard} bg-brand-card`}>
+								<h3 class={cardTitle}>{item.title}</h3>
+								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
+								<p class={body}>{item.copy}</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- 03 / PROJECT WORK -->
+		<section id="projects" class="bg-brand-card py-12 lg:py-14 border-y border-brand-border scroll-mt-8">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-1">
+						<span class="font-serif text-2xl italic text-brand-olive">03 /</span>
+					</div>
+					<div class="lg:col-span-11">
+						<h2 class={`${sectionLabel} text-brand-black`}>Project work</h2>
+						<p class={`mt-3 max-w-2xl ${body}`}>For the work you need handled once, without a monthly commitment.</p>
+					</div>
+				</div>
+				<div class={`mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:gap-x-8 ${indent}`}>
+					{
+						projects.map((item) => (
+							<div class={`${pairCard} bg-brand-cream`}>
+								<h3 class={cardTitle}>{item.title}</h3>
+								<p class="font-serif text-3xl text-brand-black">{item.price}</p>
+								<div class="flex flex-col gap-4">
+									<p class={body}>{item.copy}</p>
+									{item.example && (
+										<figure class="border-t border-brand-border pt-4">
+											<div class="flex flex-wrap items-center gap-4">
+												<img src="/logo-primary.svg" alt="The Method & Measure wordmark" class="h-auto w-44" loading="lazy" />
+												<ul class="flex gap-1">
+													{palette.map((c) => (
+														<li class="h-6 w-6 border border-brand-border" style={`background:${c.hex}`} title={`${c.name} ${c.hex}`}>
+															<span class="sr-only">{c.name} {c.hex}</span>
+														</li>
+													))}
+												</ul>
+											</div>
+											<figcaption class="mt-3 font-sans text-xs leading-relaxed text-brand-muted">
+												Example: the Method &amp; Measure wordmark and palette, and this website, designed for my own studio.
+											</figcaption>
+										</figure>
+									)}
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- NOTES AND CTA -->
 		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-			<p class="font-sans text-sm leading-relaxed text-brand-muted">
-				Not sure which fits?{" "}
-				<a href="https://calendar.app.google/xhyUVPpdMsd8taYRA" target="_blank" rel="noopener noreferrer" class={linkClass}>Book a free 20-minute call</a>{" "}
-				or <a href="/#contact" class={linkClass}>send an inquiry</a>.
-			</p>
+			<div class="flex flex-col gap-2 font-sans text-xs leading-relaxed text-brand-muted">
+				<p>
+					Fixed-price work that I quote directly starts with a 50% deposit. The $150 workbook setups in the shop
+					are paid in full at checkout.
+				</p>
+				<p>Legal and tax decisions stay with your CPA or attorney. I build the systems around them.</p>
+			</div>
+
+			<div class="mt-10 flex flex-col gap-4 border-t border-brand-border pt-10 sm:flex-row sm:items-center sm:justify-between">
+				<p class="font-serif text-2xl text-brand-black">Not sure which fits?</p>
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+					<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+					<a href={INQUIRY_URL} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or send an inquiry</a>
+				</div>
+			</div>
 		</section>
 	</main>
 </Layout>

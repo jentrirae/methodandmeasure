@@ -4,35 +4,49 @@ import { formatPrice, getImages, type Product } from "../../lib/products";
 
 interface Props {
 	product: Product;
-	headingLevel?: "h3" | "h2";
+	/** Background behind the cream product preview. */
+	frame?: "forest" | "taupe";
 }
 
-const { product, headingLevel = "h3" } = Astro.props;
+const { product, frame = "forest" } = Astro.props;
 const hero = getImages(product)[0];
-const Heading = headingLevel;
+const isWorkbook = product.group !== "setup";
 ---
 
 <a
 	href={`/shop/${product.slug}`}
-	class="group flex flex-col border border-brand-border bg-brand-cream transition-colors hover:border-brand-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
+	class="group grid h-full grid-cols-[5.5rem_1fr] gap-4 border border-brand-border bg-brand-cream p-3 transition-colors hover:border-brand-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black sm:grid-cols-[8rem_1fr] md:flex md:flex-col md:gap-0 md:p-0"
 >
-	<div class="aspect-square overflow-hidden border-b border-brand-border">
+	<div class:list={["self-start p-1.5 md:self-stretch md:p-6", frame === "forest" ? "bg-brand-olive" : "bg-brand-border"]}>
 		<Image
 			src={hero.src}
 			alt=""
-			widths={[400, 600, 800]}
-			sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
-			class="h-full w-full object-cover"
+			widths={[200, 400, 640]}
+			sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 8rem"
+			class="aspect-square w-full object-cover md:mx-auto md:max-w-[17rem]"
 			loading="lazy"
 		/>
 	</div>
-	<div class="flex flex-1 flex-col gap-2 p-6">
-		<Heading class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">{product.name}</Heading>
-		<p class="font-sans text-sm leading-relaxed text-brand-muted">{product.summary}</p>
-		<div class="mt-auto flex items-baseline justify-between gap-4 pt-4">
-			<p class="font-serif text-3xl text-brand-black">{formatPrice(product.price)}</p>
+	<div class="flex flex-1 flex-col gap-1.5 md:gap-2 md:p-6">
+		{
+			product.edition && (
+				<span class="font-mono text-[0.7rem] tracking-editorial uppercase text-brand-olive">{product.edition} edition</span>
+			)
+		}
+		<h3 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">{product.name}</h3>
+		{
+			product.edition === "Pro" && (
+				<p class="font-sans text-sm font-medium text-brand-black">Includes everything in Basic.</p>
+			)
+		}
+		<p class="font-sans text-sm leading-relaxed text-brand-black/80">{product.difference}</p>
+		<div class="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-2 md:pt-4">
+			<p class="font-serif text-3xl text-brand-black">
+				{formatPrice(product.price)}
+				{isWorkbook && <span class="block font-sans text-xs text-brand-muted sm:ml-1 sm:inline">Excel and Google Sheets</span>}
+			</p>
 			<span
-				class="font-sans text-xs uppercase tracking-editorial text-brand-black border-b border-brand-black pb-0.5 transition-colors group-hover:text-brand-muted group-hover:border-brand-muted"
+				class="font-sans text-xs uppercase tracking-editorial text-brand-black border-b border-brand-black pb-0.5 transition-colors group-hover:text-brand-olive group-hover:border-brand-olive"
 				aria-hidden="true"
 			>
 				View →

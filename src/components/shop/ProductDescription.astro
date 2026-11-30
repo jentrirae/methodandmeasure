@@ -9,7 +9,7 @@ const blocks = parseDescription(Astro.props.source);
 const linkClass = "text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted";
 ---
 
-<div class="flex flex-col gap-4 font-sans text-sm leading-relaxed text-brand-muted">
+<div class="flex flex-col gap-4 font-sans text-sm leading-relaxed text-brand-black/80">
 	{
 		blocks.map((block) => {
 			if (block.type === "heading")

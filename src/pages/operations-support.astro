@@ -1,0 +1,151 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import systemsChecklist from "../images/mm-systems-checklist.png";
+import { BOOKING_LABEL, BOOKING_URL, INQUIRY_URL, primaryButton, textLink } from "../lib/links";
+
+const responsibilities = [
+	{
+		title: "Client onboarding",
+		copy: "Welcome emails, intake forms, booking the first meeting, and making sure nothing falls through between saying yes and starting the work.",
+	},
+	{
+		title: "Contracts",
+		copy: "I prepare client contracts, coordinate signatures, and keep signed agreements organized.",
+	},
+	{
+		title: "Vendor follow-up",
+		copy: "Quotes, orders, late deliveries, and the emails that would otherwise sit in your inbox for a week.",
+	},
+	{
+		title: "Invoicing and collections",
+		copy: "Sending invoices on schedule and following up on what's overdue until it's paid.",
+	},
+	{
+		title: "Payroll and bookkeeping",
+		copy: "Running payroll, reconciling accounts, and keeping the books current, from a QuickBooks Certified ProAdvisor.",
+	},
+	{
+		title: "Inbox and calendar",
+		copy: "Sorting what comes in, answering what I can, and keeping your calendar realistic.",
+	},
+];
+
+const retainerTerms = [
+	"Choose a plan of 5, 10, 20 or 30 hours a month, starting at $190.",
+	"Retainers are billed in advance on the 1st. Unused hours roll over one month.",
+	"Additional hours are billed at your plan's effective hourly rate plus $5.",
+	"Plans run month to month. Introductory rates are held for 12 months for anyone who starts by March 31, 2027.",
+	"Every plan starts with a free 20-minute call and a written scope of what I'll take on.",
+];
+
+const cardTitle = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
+const body = "font-sans text-sm leading-relaxed text-brand-black/80";
+---
+
+<Layout
+	title="Ongoing Operations Support for Small Businesses | Method & Measure"
+	description="Monthly operations support from $190: client onboarding, contracts, vendor follow-up, invoicing, payroll, bookkeeping and documented processes. Start with a free 20-minute call."
+	showBooking={true}
+>
+	<main>
+		<!-- INTRO -->
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-10 lg:px-8 lg:pt-10 lg:pb-12">
+			<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Ongoing Operations Support</p>
+			<div class="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+				<h1 class="font-serif text-4xl md:text-5xl text-brand-black leading-tight lg:col-span-7">
+					Monthly support for the work that keeps your business running.
+				</h1>
+				<div class="lg:col-span-5">
+					<p class="font-sans text-base leading-relaxed text-brand-black/80">
+						You get a set block of hours each month and one person who knows how your business runs. I take on
+						the recurring work, keep it moving, and write down how it's done so it doesn't depend on anyone
+						remembering.
+					</p>
+					<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+						<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+						<a href={INQUIRY_URL} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or send an inquiry</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- WHAT I CAN OWN -->
+		<section class="bg-brand-card py-12 lg:py-14 border-y border-brand-border">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<h2 class="font-serif text-3xl md:text-4xl text-brand-black leading-tight">What I can take off your plate.</h2>
+				<ul class="mt-8 grid grid-cols-1 border-t border-brand-border sm:grid-cols-2 lg:grid-cols-3">
+					{
+						responsibilities.map((item) => (
+							<li class="flex flex-col gap-2 border-b border-brand-border py-6 sm:pr-8">
+								<h3 class={cardTitle}>{item.title}</h3>
+								<p class={body}>{item.copy}</p>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+					<div class="md:col-span-4">
+						<div class="aspect-[3/2] overflow-hidden border border-brand-border">
+							<Image
+								src={systemsChecklist}
+								alt="A clipboard holding a handwritten process checklist beside a pen and a closed laptop on a wooden desk"
+								widths={[400, 640]}
+								sizes="(min-width: 768px) 360px, 100vw"
+								class="h-full w-full object-cover"
+								loading="lazy"
+							/>
+						</div>
+					</div>
+					<div class="md:col-span-8">
+						<h3 class={cardTitle}>Documenting processes</h3>
+						<p class={`mt-2 max-w-xl ${body}`}>
+							When a process lives entirely in your head, I write it down as a step-by-step guide your team can
+							follow, then keep it current as the work changes. That's what lets the work keep moving whether or
+							not you're in the room.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- EXAMPLE -->
+		<section class="bg-brand-olive text-brand-cream py-12 lg:py-14">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+				<div class="lg:col-span-4">
+					<p class="font-mono text-xs tracking-editorial uppercase text-brand-cream/75">Client example</p>
+					<p class="mt-2 font-sans text-sm text-brand-cream/85">Training and consulting firm</p>
+				</div>
+				<div class="lg:col-span-8">
+					<h2 class="font-serif text-3xl leading-snug">Started with the inbox. Now runs the back office.</h2>
+					<p class="mt-3 max-w-xl font-sans text-sm leading-relaxed text-brand-cream/90">
+						What began as inbox management grew into bookkeeping, payroll, client communication, contracts, and
+						branding.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- HOW RETAINERS WORK -->
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-5">
+					<h2 class="font-serif text-3xl md:text-4xl text-brand-black leading-tight">How retainers work.</h2>
+					<p class={`mt-3 ${body}`}>
+						Hours can cover your own admin too, including your calendar, appointments and household paperwork.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<ul class="flex flex-col divide-y divide-brand-border border-y border-brand-border">
+						{retainerTerms.map((term) => <li class={`py-4 ${body}`}>{term}</li>)}
+					</ul>
+					<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+						<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+						<a href="/pricing" class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>See plans and prices</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

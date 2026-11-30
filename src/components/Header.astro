@@ -1,11 +1,13 @@
 ---
 import { navLinks } from "../lib/nav";
+import { BOOKING_LABEL, BOOKING_URL, INQUIRY_URL, primaryButton } from "../lib/links";
 
 interface Props {
-	showInquiry?: boolean;
+	/** Show the booking button. Off on shop pages, where buying comes first. */
+	showBooking?: boolean;
 }
 
-const { showInquiry = false } = Astro.props;
+const { showBooking = false } = Astro.props;
 ---
 
 <header class="border-b border-brand-border">
@@ -18,7 +20,7 @@ const { showInquiry = false } = Astro.props;
 			/>
 		</a>
 
-		<nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+		<nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
 			{
 				navLinks.map((item) => (
 					<a
@@ -30,12 +32,9 @@ const { showInquiry = false } = Astro.props;
 				))
 			}
 			{
-				showInquiry && (
-					<a
-						href="/#contact"
-						class="bg-brand-black text-brand-cream text-xs uppercase tracking-editorial px-5 py-2.5 transition-colors hover:bg-brand-olive"
-					>
-						Send an inquiry
+				showBooking && (
+					<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={`hidden xl:inline-block ${primaryButton.replace("inline-block ", "").replace("px-6 py-3", "px-5 py-2.5")}`}>
+						{BOOKING_LABEL}
 					</a>
 				)
 			}
@@ -63,20 +62,27 @@ const { showInquiry = false } = Astro.props;
 			navLinks.map((item) => (
 				<a
 					href={item.href}
-					class="mobile-nav-link block py-3 font-sans text-xs tracking-editorial uppercase text-brand-black border-b border-brand-border last:border-b-0"
+					class="mobile-nav-link block py-3 font-sans text-xs tracking-editorial uppercase text-brand-black border-b border-brand-border"
 				>
 					{item.label}
 				</a>
 			))
 		}
 		{
-			showInquiry && (
-				<a
-					href="/#contact"
-					class="mobile-nav-link block py-3 font-sans text-xs tracking-editorial uppercase text-brand-black"
-				>
-					Send an inquiry
-				</a>
+			showBooking && (
+				<>
+					<a
+						href={BOOKING_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mobile-nav-link mt-2 mb-1 block bg-brand-olive px-4 py-3 text-center font-sans text-xs tracking-editorial uppercase text-brand-cream"
+					>
+						{BOOKING_LABEL}
+					</a>
+					<a href={INQUIRY_URL} class="mobile-nav-link block py-3 text-center font-sans text-xs tracking-editorial uppercase text-brand-black">
+						Or send an inquiry
+					</a>
+				</>
 			)
 		}
 	</nav>

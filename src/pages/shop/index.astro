@@ -1,50 +1,138 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import ProductCard from "../../components/shop/ProductCard.astro";
-import { products, shopGroups } from "../../lib/products";
+import rateCard from "../../images/shop/rate-card.png";
+import { formatPrice, getProduct, products } from "../../lib/products";
+import { textLink } from "../../lib/links";
 
-const groups = shopGroups.map((group, i) => ({
-	...group,
-	index: String(i + 1).padStart(2, "0"),
-	items: products.filter((p) => p.group === group.key),
-}));
+const food = products.filter((p) => p.group === "food");
+const bar = products.filter((p) => p.group === "bar");
+const freelance = getProduct("hourly-rate-calculator");
+const setups = products.filter((p) => p.group === "setup");
+
+const jumpLinks = [
+	{ href: "#price-my-services", label: "Price my services" },
+	{ href: "#cost-my-menu", label: "Cost my menu or drinks" },
+	{ href: "#workbook-setup", label: "Have my workbook set up" },
+];
+
+const groupLabel = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
 ---
 
 <Layout
 	title="Shop — Method & Measure"
-	description="Excel and Google Sheets workbooks I built from running the work myself, plus two setups where I build yours for you."
+	description="Price your services, work out what a dish or drink costs, or send me your menu and I’ll set up the workbook for you. Excel and Google Sheets."
 >
 	<main>
-		<section class="mx-auto max-w-7xl px-6 pt-12 pb-10 lg:px-8 lg:pt-16 lg:pb-12">
-			<p class="text-brand-muted font-sans text-xs tracking-editorial uppercase">SHOP</p>
-			<h1 class="mt-3 max-w-2xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">
-				Tools for the numbers behind your business.
-			</h1>
-			<p class="mt-4 max-w-lg font-sans text-sm leading-relaxed text-brand-muted">
-				Excel and Google Sheets workbooks I built from running the work myself, plus two setups where I build
-				yours for you.
-			</p>
+		<!-- INTRO -->
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-10 lg:px-8 lg:pt-10 lg:pb-12">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+				<div class="lg:col-span-6">
+					<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Shop</p>
+					<h1 class="mt-3 max-w-xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">
+						Tools for the numbers behind your business.
+					</h1>
+					<p class="mt-4 max-w-lg font-sans text-base leading-relaxed text-brand-black/80">
+						Price your services, work out what a dish or drink costs, or send me your menu and I’ll set up the
+						workbook for you.
+					</p>
+					<nav class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Shop sections">
+						{
+							jumpLinks.map((link) => (
+								<a href={link.href} class={`self-start font-sans text-xs uppercase tracking-editorial ${textLink}`}>
+									{link.label} ↓
+								</a>
+							))
+						}
+					</nav>
+				</div>
+
+				<figure class="bg-brand-olive p-5 sm:p-8 lg:col-span-6">
+					<a href={`/shop/${freelance.slug}`} class="block bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cream">
+						<Image
+							src={rateCard}
+							alt="The printable Rate Card from the worked example: a $98.04 minimum sustainable hourly rate, a $113.12 target rate, a $115.00 rounded client-facing rate, revenue targets and three retainer packages"
+							widths={[480, 830]}
+							sizes="(min-width: 1024px) 540px, 100vw"
+							class="w-full"
+							loading="eager"
+						/>
+					</a>
+					<figcaption class="mt-4 font-sans text-xs leading-relaxed text-brand-cream/85">
+						The printable Rate Card from the {freelance.name}, shown with the worked example that comes in the download.
+					</figcaption>
+				</figure>
+			</div>
 		</section>
 
-		<section class="bg-brand-card py-12 border-y border-brand-border">
+		<!-- COSTING -->
+		<section id="cost-my-menu" class="bg-brand-card py-12 lg:py-14 border-y border-brand-border scroll-mt-4">
 			<div class="mx-auto flex max-w-7xl flex-col gap-12 px-6 lg:px-8">
-				{
-					groups.map((group, i) => (
-						<div class={i > 0 ? "border-t border-brand-border pt-12" : ""}>
-							<div class="flex items-baseline gap-4">
-								<span class="font-serif text-2xl italic text-brand-muted">{group.index} /</span>
-								<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">
-									{group.title}
-								</h2>
-							</div>
-							<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-								{group.items.map((product) => (
-									<ProductCard product={product} />
-								))}
-							</div>
-						</div>
-					))
-				}
+				<div>
+					<h2 class={groupLabel}>Food costing</h2>
+					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
+						{food.map((product) => <ProductCard product={product} />)}
+					</div>
+				</div>
+				<div class="border-t border-brand-border pt-12">
+					<h2 class={groupLabel}>Bar costing</h2>
+					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
+						{bar.map((product) => <ProductCard product={product} />)}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FREELANCE -->
+		<section id="price-my-services" class="py-12 lg:py-14 scroll-mt-4">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 md:grid-cols-2 md:gap-8 lg:px-8">
+				<div class="flex flex-col justify-center">
+					<h2 class={groupLabel}>Pricing your services</h2>
+					<p class="mt-3 max-w-md font-sans text-sm leading-relaxed text-brand-black/80">
+						For freelancers and anyone selling their own time: virtual assistants, bookkeepers, designers,
+						consultants and coaches.
+					</p>
+				</div>
+				<ProductCard product={freelance} frame="taupe" />
+			</div>
+		</section>
+
+		<!-- DONE FOR YOU -->
+		<section id="workbook-setup" class="bg-brand-olive text-brand-cream py-12 lg:py-14 scroll-mt-4">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-12">
+					<div class="lg:col-span-5">
+						<h2 class="font-sans text-sm tracking-editorial uppercase font-medium">Done for you</h2>
+						<p class="mt-3 font-serif text-3xl leading-snug">Send me your menu or drink specs. I’ll set up the workbook.</p>
+					</div>
+					<p class="font-sans text-sm leading-relaxed text-brand-cream/90 lg:col-span-7 lg:self-end">
+						A convenience service for owners who would rather not enter every ingredient or bottle themselves. You
+						send what you have, and I return the Pro workbook built from your numbers.
+					</p>
+				</div>
+
+				<div class="mt-8 grid grid-cols-1 gap-px bg-white/25 md:grid-cols-2">
+					{
+						setups.map((product) => (
+							<article class="flex flex-col gap-4 bg-brand-olive py-6 md:px-8 md:first:pl-0 md:last:pr-0">
+								<div class="flex items-baseline justify-between gap-4">
+									<h3 class="font-sans text-sm tracking-editorial uppercase font-medium">{product.name}</h3>
+									<p class="font-serif text-3xl">{formatPrice(product.price)}</p>
+								</div>
+								<ul class="flex list-disc flex-col gap-2 pl-5 font-sans text-sm leading-relaxed text-brand-cream/90 marker:text-brand-cream/60">
+									{product.scope?.map((line) => <li>{line}</li>)}
+								</ul>
+								<a
+									href={`/shop/${product.slug}`}
+									class="mt-auto self-start font-sans text-xs uppercase tracking-editorial text-brand-cream border-b border-brand-cream pb-0.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+								>
+									See the {product.name.toLowerCase()} →
+								</a>
+							</article>
+						))
+					}
+				</div>
 			</div>
 		</section>
 	</main>

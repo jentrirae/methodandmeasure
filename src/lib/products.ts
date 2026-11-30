@@ -11,15 +11,23 @@ export interface ProductImage {
 
 export interface Product {
 	slug: string;
-	/** Short display name for cards and navigation. */
+	/** Short display name: page H1, cards and navigation. */
 	name: string;
+	/** "Basic" or "Pro" for the paired workbooks. */
+	edition?: "Basic" | "Pro";
+	/** One line on cards: what this edition does, or what Pro adds for the extra $7. */
+	difference: string;
+	/** Figures from the worked example shown in the hero image, shown near the top of the page. */
+	highlights?: { label: string; value: string }[];
+	/** Setups only: the scope, shown before the first buy button. */
+	scope?: string[];
 	/** The draft's full title, used as the page H1 and in the title tag. */
 	title: string;
 	/** Price in US dollars. */
 	price: number;
 	payhipKey: string;
 	group: "food" | "bar" | "services" | "setup";
-	/** First sentence of the description, used on cards and as the meta description. */
+	/** One-sentence summary, used under the H1, on cards and as the meta description. */
 	summary: string;
 	/** The draft's Description section, kept as plain text and rendered by src/lib/description.ts. */
 	description: string;
@@ -44,7 +52,14 @@ const SETUP_NOTE = "Secure checkout. No account needed. Your guide to what to se
 export const products: Product[] = [
 	{
 		slug: "food-cost-calculator",
-		name: "Restaurant Food Cost Calculator",
+		name: "Food Cost Calculator — Basic",
+		edition: "Basic",
+		difference: "Cost every dish from your ingredient prices and get a suggested menu price.",
+		highlights: [
+			{ label: "Clam chowder, per portion", value: "$2.01" },
+			{ label: "Food cost", value: "30.9%" },
+			{ label: "Suggested price", value: "$7.25" },
+		],
 		title:
 			"Restaurant Food Cost Calculator, Recipe Costing and Menu Pricing Spreadsheet, Excel and Google Sheets",
 		price: 7.99,
@@ -112,7 +127,14 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 	},
 	{
 		slug: "food-cost-calculator-pro",
-		name: "Menu Engineering and Food Cost Calculator PRO",
+		name: "Food Cost Calculator — Pro",
+		edition: "Pro",
+		difference: "For $7 more, record what sold and see which dishes sell and what each one contributes.",
+		highlights: [
+			{ label: "Braised beef chuck", value: "Star" },
+			{ label: "Contribution each", value: "$6.28" },
+			{ label: "Period contribution", value: "$596.54" },
+		],
 		title:
 			"Menu Engineering and Food Cost Calculator PRO, Recipe Costing and Menu Pricing Spreadsheet, Excel and Google Sheets",
 		price: 14.99,
@@ -123,18 +145,18 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 		deliveryNote: WORKBOOK_NOTE,
 		alts: [
 			"Find out which dishes are actually carrying the menu: the Menu Engineering tab ranking three dishes, with braised beef chuck marked a Star at $6.28 contribution each and $596.54 for the period",
-			"The Prime Cost tab: food cost plus a labour allowance for every dish, and what is left after overhead",
+			"The Prime Cost tab: food cost plus a labor allowance for every dish, and what is left after overhead",
 			"The Sales Lines tab, where what sold in each period weights the food cost percentage",
 			"The Price Trends tab listing which ingredients moved since the last invoice, by how much, and the effect on each dish",
 			"The Menu Pricing tab showing cost per portion, food cost percentage, margin and a suggested price",
 			"The Snapshot Compare tab comparing two saved periods dish by dish, including dishes that appear in only one",
-			"The Scenario Analysis tab modelling an 8% ingredient increase against current prices, labelled as estimates",
-			"The Dashboard tab summarising the period on one page: food cost spread, menu engineering counts, biggest earners and thinnest margins",
+			"The Scenario Analysis tab modeling an 8% ingredient increase against current prices, labeled as estimates",
+			"The Dashboard tab summarizing the period on one page: food cost spread, menu engineering counts, biggest earners and thinnest margins",
 			"Everything in the Basic edition, too: ingredients and recipes, menu pricing and recipe cards, Cost Trace and Health Check",
 		],
 		description: `Cost your menu, then find out which dishes are actually carrying it. Enter what sold in a period and every dish is placed by how much it sells against how much it earns, so you can see the difference between a popular dish and a profitable one.
 
-Everything in the Basic edition is here too: ingredients, recipes, yield and waste, food cost %, suggested pricing and printable recipe cards. Pro adds the tools a kitchen needs once it is watching sales, supplier prices and labour.
+Everything in the Basic edition is here too: ingredients, recipes, yield and waste, food cost %, suggested pricing and printable recipe cards. Pro adds the tools a kitchen needs once it is watching sales, supplier prices and labor.
 
 Built by someone who has run restaurant and bar operations and costed menus the hard way.
 
@@ -150,8 +172,8 @@ WHAT PRO ADDS
   - Menu Engineering: every dish placed by how much it sells against how much it earns - Star, Plowhorse, Puzzle or Dog - with a plain action for each, and the popularity threshold shown on the sheet rather than buried in a formula
   - Price History and Price Trends: log what you were invoiced and see which ingredients moved, by how much, and what that did to each dish. Costs can be read as at a date you choose, so an invoice dated after it is ignored
   - Snapshots and Snapshot Compare: save a point-in-time record of your costs and prices, then compare any two periods, including dishes that appear in only one. Saved by hand, on purpose - see the note below
-  - Pricing Scenarios and Scenario Analysis: model an ingredient increase and a pricing strategy - hold the price, hit a target food cost, or add a percentage - and see the effect before you commit. Clearly labelled as estimates and kept separate from your live costs
-  - Prime Cost: food cost plus a labour allowance, the number most kitchens watch, with what is left after overhead. Labour and overhead are allowances you set, not measured costs
+  - Pricing Scenarios and Scenario Analysis: model an ingredient increase and a pricing strategy - hold the price, hit a target food cost, or add a percentage - and see the effect before you commit. Clearly labeled as estimates and kept separate from your live costs
+  - Prime Cost: food cost plus a labor allowance, the number most kitchens watch, with what is left after overhead. Labor and overhead are allowances you set, not measured costs
   - Dashboard: the period on one page
   - Holds 1,000 ingredients, 500 recipes and 6,000 recipe lines, plus 60 sales periods, 3,600 sales lines, 3,000 price history rows and 1,500 snapshot rows
 
@@ -179,7 +201,7 @@ WHAT THIS DOES NOT DO
   - No nutrition or allergen information
   - No POS import
   - Sub-recipes (a sauce used inside a dish) are not included
-  - Labour and overhead on Prime Cost are flat allowances you set, not measured payroll
+  - Labor and overhead on Prime Cost are flat allowances you set, not measured payroll
   - Snapshots are saved by hand, not captured automatically
   - Scenario figures are estimates. Adopting a price is something you do yourself
 
@@ -193,7 +215,14 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 	},
 	{
 		slug: "bar-pour-cost-calculator",
-		name: "Bar Pour Cost Calculator",
+		name: "Bar Pour Cost Calculator — Basic",
+		edition: "Basic",
+		difference: "Cost every cocktail and pour from your bottle prices and get a suggested price.",
+		highlights: [
+			{ label: "Margarita, cost per drink", value: "$3.37" },
+			{ label: "Pour cost vs 20% target", value: "25.9%" },
+			{ label: "Suggested price", value: "$17.00" },
+		],
 		title: "Bar Pour Cost Calculator, Cocktail Costing and Drink Pricing Spreadsheet, Excel and Google Sheets",
 		price: 7.99,
 		payhipKey: "aKp0i",
@@ -262,13 +291,20 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 	},
 	{
 		slug: "cocktail-batch-builder-pro",
-		name: "Cocktail Batch Builder PRO",
+		name: "Bar Pour Cost Calculator — Pro",
+		edition: "Pro",
+		difference: "For $7 more, it adds cocktail batching, sales analysis and supplier price tracking.",
+		highlights: [
+			{ label: "Moscow Mule, 12 servings", value: "Batch $16.84" },
+			{ label: "Cost per drink", value: "$1.40" },
+			{ label: "Volume after dilution", value: "1,037.2 mL" },
+		],
 		title:
 			"Cocktail Batch Builder, Bar Pour Cost Calculator and Drink Pricing Spreadsheet PRO, Excel and Google Sheets",
 		price: 14.99,
 		payhipKey: "Wdfp7",
 		group: "bar",
-		summary: "Batch a cocktail properly, with the Drink Batch Builder.",
+		summary: "Scale one cocktail for a full service, account for dilution, and print a prep card for your team.",
 		related: ["bar-pour-cost-calculator", "bar-pour-cost-setup"],
 		deliveryNote: WORKBOOK_NOTE,
 		alts: [
@@ -278,8 +314,8 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 			"The Drink Pricing tab listing every cocktail and pour in one sortable list",
 			"The Price Trends tab showing which items moved, by how much, and what that did to each drink",
 			"The Snapshot Compare tab comparing two saved periods side by side",
-			"The Scenario Analysis tab modelling a supplier increase before you commit to it, labelled as estimates",
-			"The Dashboard tab summarising the period on one page",
+			"The Scenario Analysis tab modeling a supplier increase before you commit to it, labeled as estimates",
+			"The Dashboard tab summarizing the period on one page",
 			"Everything in the Basic edition, too: inventory, cocktails and pours, drink pricing, summary and drink cards, Cost Trace and Health Check",
 		],
 		description: `Batch a cocktail properly, with the Drink Batch Builder.
@@ -312,7 +348,7 @@ WHAT PRO ADDS
   - Menu Engineering: every drink placed by how much it sells against how much it earns - Star, Plowhorse, Puzzle or Dog - with a plain action for each, and the popularity threshold shown on the sheet rather than buried in a formula
   - Price History and Price Trends: log what you were invoiced and see which items moved, by how much, and what that did to each drink
   - Snapshots and Snapshot Compare: save a point-in-time record of your costs and prices, then compare any two periods. Saved by hand, on purpose - see the note below
-  - Pricing Scenarios and Scenario Analysis: model a supplier increase or a price change and see the effect before you commit. Clearly labelled as estimates and kept separate from your live costs
+  - Pricing Scenarios and Scenario Analysis: model a supplier increase or a price change and see the effect before you commit. Clearly labeled as estimates and kept separate from your live costs
   - Dashboard: the period on one page
   - Holds 1,000 inventory items, 500 drinks and batch items, 4,000 recipe lines and 500 pours, plus 60 sales periods, 1,200 sales lines, 1,500 price history rows and 1,500 snapshot rows
 
@@ -353,14 +389,19 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 	},
 	{
 		slug: "hourly-rate-calculator",
-		name: "Hourly Rate Calculator",
+		name: "Freelance Rate & Pricing Calculator",
+		difference: "Calculate your hourly floor, quote a project, and price a monthly retainer.",
+		highlights: [
+			{ label: "Minimum sustainable rate", value: "$98.04" },
+			{ label: "Target hourly rate", value: "$113.12" },
+			{ label: "Rounded client-facing rate", value: "$115.00" },
+		],
 		title:
 			"Hourly Rate Calculator, Freelance Pricing Calculator and Retainer Pricing Spreadsheet, Excel and Google Sheets",
 		price: 9.99,
 		payhipKey: "7os3q",
 		group: "services",
-		summary:
-			"Work out the lowest hourly rate your business can afford to charge, and the rate you should be aiming for.",
+		summary: "Calculate your hourly floor, quote a project, and price a monthly retainer.",
 		related: [],
 		deliveryNote: WORKBOOK_NOTE,
 		alts: [
@@ -425,7 +466,15 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 	},
 	{
 		slug: "food-cost-setup",
-		name: "Done For You Food Cost Setup",
+		name: "Food Cost Workbook Setup",
+		difference: "Pro workbook included. Up to 40 recipes and 150 ingredients, delivered within five business days of complete information.",
+		scope: [
+			"The Pro workbook is included. You do not need to buy it separately.",
+			"Up to 40 recipes and 150 ingredients.",
+			"Your intake guide arrives by email right after payment.",
+			"I deliver the completed workbook within five business days of receiving complete information, with a short note flagging any missing costs and any dishes above your cost target.",
+			"One round of questions from me if something is missing. For a larger menu, email me for a quote.",
+		],
 		title: "Done For You Food Cost Setup Service, Custom Recipe Costing and Menu Pricing Built From Your Menu",
 		price: 150,
 		payhipKey: "eC2n7",
@@ -434,10 +483,9 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 		related: ["food-cost-calculator", "food-cost-calculator-pro"],
 		deliveryNote: SETUP_NOTE,
 		alts: [
-			"Send me your menu, get it costed: five business days turnaround, covers up to 40 recipes, and you receive the workbook plus a written summary",
+			"Send me your menu, get it costed: five business days turnaround, covers up to 40 recipes, workbook plus summary",
 			"The workbook is the easy part; getting your numbers into it is not. This is the version where the template does not sit empty",
 			"What you send me: your ingredient costs, your recipes with quantities, and anything else that affects the numbers",
-			"What you get back: your workbook built and working, a short written summary, and both Excel and Google Sheets formats",
 			"You get the Pro edition, not a stripped-down version: the Menu Engineering tab ranking dishes by what they bring in",
 			"The Menu Pricing tab showing cost per portion, food cost percentage and a suggested price for every dish",
 			"How it works: order and send your numbers, I build it, you get it back. Up to 40 recipes and 150 ingredients, in Excel and Google Sheets",
@@ -445,7 +493,7 @@ QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will he
 		],
 		description: `Send me your menu. Get it back costed.
 
-You send your ingredient costs and your recipes. I build the Food Costing and Menu Pricing Workbook around them and send it back ready to use, with a short written summary of what your numbers show.
+You send your ingredient costs and your recipes. I build the Food Costing and Menu Pricing Workbook around them and send it back ready to use, with a short note flagging any missing costs and any items above your cost target.
 
 Introductory pricing for the first 10 setups.
 
@@ -462,10 +510,10 @@ If something is missing I will come back to you once with a list of what I need.
 WHAT YOU GET BACK
 
 - Your workbook, built and working. The Pro edition with your ingredients, your recipes and your prices already in it, not a blank template
-- A short written summary: what your food cost actually is, which dishes are priced wrong, and what I would change first
+- A short note flagging any missing costs and any dishes above the food cost target you give me
 - Excel and a Google Sheets copy, plus the instruction PDF, so you can work wherever you already work
 
-It is your working copy, yours to keep using and update. This is not a one-off report.
+It is your working copy, yours to keep using and update. This is not a one-off report. You do not need to buy the workbook separately.
 
 WHAT THE WORKBOOK DOES
 
@@ -489,7 +537,7 @@ HOW IT WORKS
 1. Order. Your download is a one-page guide to what to send
 2. Email your costs and recipes to hello@methodandmeasure.com in whatever form you have them
 3. I build it, and come back once if anything is missing
-4. You get the workbook and the summary, five business days from complete information
+4. You get the workbook and the note, five business days from complete information
 
 WHAT YOU NEED
 
@@ -499,13 +547,21 @@ WHAT YOU NEED
 
 LICENSE For use in one business. Not for resale, sharing or redistribution.
 
-The workbook does arithmetic on the numbers you provide, and the summary is my reading of those numbers. It is not financial, tax or business advice.
+The workbook does arithmetic on the numbers you provide, and the note is my reading of those numbers. It is not financial, tax or business advice.
 
 QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure whether your menu fits the scope. I answer every message.`,
 	},
 	{
 		slug: "bar-pour-cost-setup",
-		name: "Done For You Bar Pour Cost Setup",
+		name: "Bar Pour Cost Workbook Setup",
+		difference: "Pro workbook included. Up to 40 drinks and 150 inventory items, delivered within five business days of complete information.",
+		scope: [
+			"The Pro workbook is included. You do not need to buy it separately.",
+			"Up to 40 drinks and 150 inventory items.",
+			"Your intake guide arrives by email right after payment.",
+			"I deliver the completed workbook within five business days of receiving complete information, with a short note flagging any missing costs and any drinks above your pour cost target.",
+			"One round of questions from me if something is missing. For a larger program, email me for a quote.",
+		],
 		title: "Done For You Bar Pour Cost Setup Service, Custom Cocktail Costing and Drink Pricing Built From Your Bar",
 		price: 150,
 		payhipKey: "OsI4r",
@@ -514,10 +570,9 @@ QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure 
 		related: ["bar-pour-cost-calculator", "cocktail-batch-builder-pro"],
 		deliveryNote: SETUP_NOTE,
 		alts: [
-			"Send me your bar, get it costed: five business days turnaround, covers up to 40 drinks, and you receive the workbook plus a written summary",
+			"Send me your bar, get it costed: five business days turnaround, covers up to 40 drinks, workbook plus summary",
 			"You know your pour cost is off but not which drink is doing it. Finding out means costing every spec against every bottle price",
 			"What you send me: your bottle and keg costs, your drink specs with quantities, and anything else that affects the numbers",
-			"What you get back: your workbook built and working, a short written summary, and both Excel and Google Sheets formats",
 			"You get the Pro edition, not a stripped-down version, including the Drink Batch Builder scaling a cocktail for service",
 			"The Drink Pricing tab showing cost per drink, pour cost percentage and a suggested price for every pour",
 			"How it works: order and send your numbers, I build it, you get it back. Up to 40 drinks and 150 inventory items, in Excel and Google Sheets",
@@ -525,7 +580,7 @@ QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure 
 		],
 		description: `Send me your bar. Get it back costed.
 
-You send your bottle and keg costs and your drink specs. I build the Bar Pour Cost and Cocktail Costing Workbook around them and send it back ready to use, with a short written summary of what your numbers show.
+You send your bottle and keg costs and your drink specs. I build the Bar Pour Cost and Cocktail Costing Workbook around them and send it back ready to use, with a short note flagging any missing costs and any items above your cost target.
 
 Introductory pricing for the first 10 setups.
 
@@ -542,10 +597,10 @@ If something is missing I will come back to you once with a list of what I need.
 WHAT YOU GET BACK
 
 - Your workbook, built and working. The Pro edition with your inventory, your cocktails and your pours already in it, not a blank template
-- A short written summary: what your pour cost actually is, which drinks are priced wrong, and what I would change first
+- A short note flagging any missing costs and any drinks above the pour cost target you give me
 - Excel and a Google Sheets copy, plus the instruction PDF, so you can work wherever you already work
 
-It is your working copy, yours to keep using and update. This is not a one-off report.
+It is your working copy, yours to keep using and update. This is not a one-off report. You do not need to buy the workbook separately.
 
 WHAT THE WORKBOOK DOES
 
@@ -570,7 +625,7 @@ HOW IT WORKS
 1. Order. Your download is a one-page guide to what to send
 2. Email your bottle costs and specs to hello@methodandmeasure.com in whatever form you have them
 3. I build it, and come back once if anything is missing
-4. You get the workbook and the summary, five business days from complete information
+4. You get the workbook and the note, five business days from complete information
 
 WHAT YOU NEED
 
@@ -580,7 +635,7 @@ WHAT YOU NEED
 
 LICENSE For use in one business. Not for resale, sharing or redistribution.
 
-The workbook does arithmetic on the numbers you provide, and the summary is my reading of those numbers. It is not financial, tax or business advice.
+The workbook does arithmetic on the numbers you provide, and the note is my reading of those numbers. It is not financial, tax or business advice.
 
 QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure whether your bar fits the scope. I answer every message.`,
 	},
