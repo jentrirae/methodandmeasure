@@ -1,5 +1,5 @@
 ---
-import { formatPrice, type Product } from "../../lib/products";
+import { checkoutUrl, formatPrice, type Product } from "../../lib/products";
 
 interface Props {
 	product: Product;
@@ -10,10 +10,8 @@ const { product } = Astro.props;
 
 <div class="flex flex-col items-start gap-3">
 	<a
-		href={`https://payhip.com/b/${product.payhipKey}`}
-		class="payhip-buy-button inline-block bg-brand-black text-brand-cream text-xs uppercase tracking-editorial px-6 py-3 transition-colors hover:bg-brand-olive"
-		data-theme="none"
-		data-product={product.payhipKey}
+		href={checkoutUrl(product)}
+		class="inline-block bg-brand-black text-brand-cream text-xs uppercase tracking-editorial px-6 py-3 transition-colors hover:bg-brand-olive"
 	>
 		Buy now · {formatPrice(product.price)}
 	</a>

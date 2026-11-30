@@ -31,6 +31,13 @@ export interface Product {
 	deliveryNote: string;
 }
 
+/** Payhip checkout on my own subdomain. A product's buy link is CHECKOUT_BASE_URL + its Payhip key. */
+export const CHECKOUT_BASE_URL = "https://checkout.methodandmeasure.com/buy?link=";
+
+export function checkoutUrl(product: Product): string {
+	return `${CHECKOUT_BASE_URL}${product.payhipKey}`;
+}
+
 const WORKBOOK_NOTE = "Secure checkout. No account needed. Your files arrive by email right after payment.";
 const SETUP_NOTE = "Secure checkout. No account needed. Your guide to what to send arrives by email right after payment.";
 
@@ -93,7 +100,7 @@ WHAT THIS DOES NOT DO
   - No sales mix, menu engineering, supplier price history or saved snapshots
   - Sub-recipes (a sauce used inside a dish) are not part of the Basic edition
 
-Recording what sold, menu engineering, supplier price history and a labor and overhead view are in the Pro edition, listed separately.
+Recording what sold, menu engineering, supplier price history and a labor and overhead view are in the Pro edition, sold separately.
 
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
@@ -101,9 +108,7 @@ LICENSE For use in one business. Not for resale, sharing or redistribution.
 
 The workbook does arithmetic on the numbers you enter. It is not financial, tax or business advice.
 
-QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.
-
-Method and Measure | methodandmeasure.com`,
+QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.`,
 	},
 	{
 		slug: "food-cost-calculator-pro",
@@ -184,9 +189,7 @@ LICENSE For use in one business. Not for resale, sharing or redistribution.
 
 The workbook does arithmetic on the numbers you enter. It is not financial, tax or business advice.
 
-QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.
-
-Method and Measure | methodandmeasure.com`,
+QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.`,
 	},
 	{
 		slug: "bar-pour-cost-calculator",
@@ -247,7 +250,7 @@ WHAT THIS DOES NOT DO
   - No sales mix, menu engineering, supplier price history or saved snapshots
   - No POS import, and no labor cost per drink
 
-Scaling a batch, recording what sold and tracking supplier prices are in the Pro edition, listed separately.
+Scaling a batch, recording what sold and tracking supplier prices are in the Pro edition, sold separately.
 
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
@@ -255,9 +258,7 @@ LICENSE For use in one business. Not for resale, sharing or redistribution.
 
 The workbook does arithmetic on the numbers you enter. It is not financial, tax or business advice.
 
-QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.
-
-Method and Measure | methodandmeasure.com`,
+QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.`,
 	},
 	{
 		slug: "cocktail-batch-builder-pro",
@@ -348,9 +349,7 @@ LICENSE For use in one business. Not for resale, sharing or redistribution.
 
 The workbook does arithmetic on the numbers you enter. It is not financial, tax or business advice.
 
-QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.
-
-Method and Measure | methodandmeasure.com`,
+QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.`,
 	},
 	{
 		slug: "hourly-rate-calculator",
@@ -422,9 +421,7 @@ LICENSE For use in one business. Not for resale, sharing or redistribution.
 
 The workbook does arithmetic on the numbers you enter. It is not financial, tax or business advice.
 
-QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.
-
-Method and Measure | methodandmeasure.com`,
+QUESTIONS Email hello@methodandmeasure.com. If the file will not open, I will help you get it working.`,
 	},
 	{
 		slug: "food-cost-setup",
