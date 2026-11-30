@@ -1,0 +1,27 @@
+---
+import { formatPrice, type Product } from "../../lib/products";
+
+interface Props {
+	product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<div class="flex flex-col items-start gap-3">
+	<a
+		href={`https://payhip.com/b/${product.payhipKey}`}
+		class="payhip-buy-button inline-block bg-brand-black text-brand-cream text-xs uppercase tracking-editorial px-6 py-3 transition-colors hover:bg-brand-olive"
+		data-theme="none"
+		data-product={product.payhipKey}
+	>
+		Buy now · {formatPrice(product.price)}
+	</a>
+	<p class="font-sans text-xs leading-relaxed text-brand-muted">{product.deliveryNote}</p>
+	<a
+		href="/terms"
+		class="font-sans text-xs text-brand-muted border-b border-brand-border pb-0.5 transition-colors hover:text-brand-black hover:border-brand-black"
+	>
+		Terms of sale
+	</a>
+</div>

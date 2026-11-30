@@ -6,11 +6,6 @@
       "has": [{ "type": "host", "value": "www.methodandmeasure.com" }],
       "destination": "https://methodandmeasure.com/:path*",
       "permanent": true
-    },
-    {
-      "source": "/shop",
-      "destination": "https://www.etsy.com/shop/methodandmeasure",
-      "permanent": false
     }
   ]
 }

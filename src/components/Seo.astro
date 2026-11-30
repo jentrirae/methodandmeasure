@@ -3,10 +3,19 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 	noindex?: boolean;
 }
 
-const { title, description, image = "/og-default.png", noindex = false } = Astro.props;
+const {
+	title,
+	description,
+	image = "/og-default.png",
+	imageWidth = 1200,
+	imageHeight = 630,
+	noindex = false,
+} = Astro.props;
 
 const site = Astro.site ?? new URL("https://methodandmeasure.com");
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site).href;
@@ -24,8 +33,8 @@ const ogImage = new URL(image, site).href;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />

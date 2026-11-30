@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import { formatPrice, getImages, type Product } from "../../lib/products";
+
+interface Props {
+	product: Product;
+	headingLevel?: "h3" | "h2";
+}
+
+const { product, headingLevel = "h3" } = Astro.props;
+const hero = getImages(product)[0];
+const Heading = headingLevel;
+---
+
+<a
+	href={`/shop/${product.slug}`}
+	class="group flex flex-col border border-brand-border bg-brand-cream transition-colors hover:border-brand-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
+>
+	<div class="aspect-square overflow-hidden border-b border-brand-border">
+		<Image
+			src={hero.src}
+			alt=""
+			widths={[400, 600, 800]}
+			sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
+			class="h-full w-full object-cover"
+			loading="lazy"
+		/>
+	</div>
+	<div class="flex flex-1 flex-col gap-2 p-6">
+		<Heading class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">{product.name}</Heading>
+		<p class="font-sans text-sm leading-relaxed text-brand-muted">{product.summary}</p>
+		<div class="mt-auto flex items-baseline justify-between gap-4 pt-4">
+			<p class="font-serif text-3xl text-brand-black">{formatPrice(product.price)}</p>
+			<span
+				class="font-sans text-xs uppercase tracking-editorial text-brand-black border-b border-brand-black pb-0.5 transition-colors group-hover:text-brand-muted group-hover:border-brand-muted"
+				aria-hidden="true"
+			>
+				View →
+			</span>
+		</div>
+	</div>
+</a>

@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import type { ProductImage } from "../../lib/products";
+
+interface Props {
+	images: ProductImage[];
+	label: string;
+}
+
+const { images, label } = Astro.props;
+---
+
+<div class="product-gallery flex flex-col gap-4" data-gallery>
+	<div class="aspect-square overflow-hidden border border-brand-border bg-brand-card/40">
+		{
+			images.map((image, i) => (
+				<Image
+					src={image.src}
+					alt={image.alt}
+					widths={[480, 720, 1000, 1400]}
+					sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 100vw"
+					class="h-full w-full object-cover"
+					loading={i === 0 ? "eager" : "lazy"}
+					fetchpriority={i === 0 ? "high" : "auto"}
+					data-gallery-main={i}
+					hidden={i !== 0}
+				/>
+			))
+		}
+	</div>
+
+	<div class="grid grid-cols-5 gap-2 sm:grid-cols-9" role="group" aria-label={`${label} photos`}>
+		{
+			images.map((image, i) => (
+				<button
+					type="button"
+					class="aspect-square overflow-hidden border border-brand-border opacity-70 transition hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black aria-pressed:border-brand-black aria-pressed:opacity-100"
+					aria-pressed={i === 0 ? "true" : "false"}
+					aria-label={`Show photo ${i + 1} of ${images.length}`}
+					data-gallery-thumb={i}
+				>
+					<Image src={image.src} alt="" width={160} class="h-full w-full object-cover" loading="lazy" />
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	// Thumbnails swap the main image. Left and Right arrow keys move between thumbnails.
+	document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
+		const mains = [...gallery.querySelectorAll<HTMLImageElement>("[data-gallery-main]")];
+		const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]")];
+
+		const show = (index: number) => {
+			mains.forEach((img, i) => (img.hidden = i !== index));
+			thumbs.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === index)));
+		};
+
+		thumbs.forEach((btn, i) => {
+			btn.addEventListener("click", () => show(i));
+			btn.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+				event.preventDefault();
+				const next = (i + (event.key === "ArrowRight" ? 1 : -1) + thumbs.length) % thumbs.length;
+				thumbs[next].focus();
+				show(next);
+			});
+		});
+	});
+</script>

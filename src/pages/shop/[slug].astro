@@ -1,0 +1,117 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import BuyButton from "../../components/shop/BuyButton.astro";
+import Gallery from "../../components/shop/Gallery.astro";
+import ProductCard from "../../components/shop/ProductCard.astro";
+import ProductDescription from "../../components/shop/ProductDescription.astro";
+import { formatPrice, getImages, getProduct, products, type Product } from "../../lib/products";
+
+export function getStaticPaths() {
+	return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+	product: Product;
+}
+
+const { product } = Astro.props;
+const images = getImages(product);
+const related = product.related.map(getProduct);
+
+const site = Astro.site ?? new URL("https://methodandmeasure.com");
+const pageUrl = new URL(`/shop/${product.slug}`, site).href;
+
+// Square hero for Open Graph and structured data.
+const ogImage = await getImage({ src: images[0].src, width: 1200, height: 1200, format: "jpg" });
+const ogImageUrl = new URL(ogImage.src, site).href;
+
+const metaDescription =
+	product.summary.length > 155 ? `${product.summary.slice(0, 152).replace(/\s+\S*$/, "")}...` : product.summary;
+
+const productSchema = {
+	"@context": "https://schema.org",
+	"@type": "Product",
+	name: product.title,
+	description: metaDescription,
+	image: [ogImageUrl],
+	brand: { "@type": "Brand", name: "Method & Measure" },
+	offers: {
+		"@type": "Offer",
+		price: product.price.toFixed(2),
+		priceCurrency: "USD",
+		availability: "https://schema.org/InStock",
+		url: pageUrl,
+	},
+};
+---
+
+<Layout
+	title={`${product.title} — Method & Measure`}
+	description={metaDescription}
+	ogImage={ogImage.src}
+	ogImageWidth={1200}
+	ogImageHeight={1200}
+>
+	<Fragment slot="head">
+		<script is:inline type="text/javascript" src="https://payhip.com/payhip.js"></script>
+		<script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+	</Fragment>
+
+	<main>
+		<div class="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+			<a
+				href="/shop"
+				class="font-sans text-xs uppercase tracking-editorial text-brand-muted transition-colors hover:text-brand-black"
+			>
+				← Shop
+			</a>
+		</div>
+
+		<section class="mx-auto max-w-7xl px-6 pt-6 pb-12 lg:px-8 lg:pb-16">
+			<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-7">
+					<Gallery images={images} label={product.name} />
+				</div>
+
+				<div class="flex flex-col gap-6 lg:col-span-5">
+					<h1 class="font-serif text-3xl md:text-4xl text-brand-black leading-tight">{product.title}</h1>
+					<p class="font-serif text-4xl text-brand-black">{formatPrice(product.price)}</p>
+					<BuyButton product={product} />
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-brand-card py-12 border-y border-brand-border lg:py-16">
+			<div class="mx-auto max-w-3xl px-6 lg:px-8">
+				<ProductDescription source={product.description} />
+
+				<div class="mt-12 border-t border-brand-border pt-8">
+					<BuyButton product={product} />
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+			{
+				related.length > 0 ? (
+					<>
+						<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">Related</h2>
+						<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+							{related.map((item) => (
+								<ProductCard product={item} />
+							))}
+						</div>
+					</>
+				) : (
+					<a
+						href="/shop"
+						class="font-sans text-xs uppercase tracking-editorial text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted"
+					>
+						See everything in the shop →
+					</a>
+				)
+			}
+		</section>
+	</main>
+</Layout>

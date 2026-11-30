@@ -1,0 +1,48 @@
+---
+import { linkEmails, parseDescription } from "../../lib/description";
+
+interface Props {
+	source: string;
+}
+
+const blocks = parseDescription(Astro.props.source);
+const linkClass = "text-brand-black border-b border-brand-black pb-0.5 transition-colors hover:text-brand-muted hover:border-brand-muted";
+---
+
+<div class="flex flex-col gap-4 font-sans text-sm leading-relaxed text-brand-muted">
+	{
+		blocks.map((block) => {
+			if (block.type === "heading")
+				return (
+					<h2 class="mt-6 font-sans text-sm tracking-editorial uppercase text-brand-black font-medium first:mt-0">
+						{block.text}
+					</h2>
+				);
+			if (block.type === "ul")
+				return (
+					<ul class="flex list-disc flex-col gap-2 pl-5 marker:text-brand-border">
+						{block.items.map((item) => (
+							<li>
+								{linkEmails(item).map((part) => (part.email ? <a href={`mailto:${part.text}`} class={linkClass}>{part.text}</a> : part.text))}
+							</li>
+						))}
+					</ul>
+				);
+			if (block.type === "ol")
+				return (
+					<ol class="flex list-decimal flex-col gap-2 pl-5 marker:text-brand-muted">
+						{block.items.map((item) => (
+							<li>
+								{linkEmails(item).map((part) => (part.email ? <a href={`mailto:${part.text}`} class={linkClass}>{part.text}</a> : part.text))}
+							</li>
+						))}
+					</ol>
+				);
+			return (
+				<p>
+					{linkEmails(block.text).map((part) => (part.email ? <a href={`mailto:${part.text}`} class={linkClass}>{part.text}</a> : part.text))}
+				</p>
+			);
+		})
+	}
+</div>
