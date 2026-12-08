@@ -23,6 +23,7 @@ const responsibilities = [
 	},
 	{
 		title: "Payroll and bookkeeping",
+		href: "/bookkeeping",
 		copy: "Running payroll, reconciling accounts, and keeping the books current, from a QuickBooks Certified ProAdvisor.",
 	},
 	{
@@ -32,7 +33,7 @@ const responsibilities = [
 ];
 
 const retainerTerms = [
-	"Choose a plan of 5, 10, 20 or 30 hours a month, starting at $190.",
+	"Choose a plan of 5, 10, 20 or 30 hours a month, starting at $180.",
 	"Retainers are billed in advance on the 1st. Unused hours roll over one month.",
 	"Additional hours are billed at your plan's effective hourly rate plus $5.",
 	"Plans run month to month. Introductory rates are held for 12 months for anyone who starts by March 31, 2027.",
@@ -45,7 +46,7 @@ const body = "font-sans text-sm leading-relaxed text-brand-black/80";
 
 <Layout
 	title="Ongoing Operations Support for Small Businesses | Method & Measure"
-	description="Monthly operations support from $190: client onboarding, contracts, vendor follow-up, invoicing, payroll, bookkeeping and documented processes. Start with a free 20-minute call."
+	description="Monthly operations support from $180: client onboarding, contracts, vendor follow-up, invoicing, payroll, bookkeeping and documented processes. Start with a free 20-minute call."
 	showBooking={true}
 >
 	<main>
@@ -78,7 +79,9 @@ const body = "font-sans text-sm leading-relaxed text-brand-black/80";
 					{
 						responsibilities.map((item) => (
 							<li class="flex flex-col gap-2 border-b border-brand-border py-6 sm:pr-8">
-								<h3 class={cardTitle}>{item.title}</h3>
+								<h3 class={cardTitle}>
+									{item.href ? <a href={item.href} class={textLink}>{item.title}</a> : item.title}
+								</h3>
 								<p class={body}>{item.copy}</p>
 							</li>
 						))

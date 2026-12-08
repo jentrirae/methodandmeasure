@@ -1,0 +1,356 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { BOOKING_LABEL, BOOKING_URL, INQUIRY_URL, primaryButton, textLink } from "../lib/links";
+
+const cleanupCovers = [
+	{ title: "Every account reconciled.", copy: "Bank and card accounts matched to their statements, month by month." },
+	{ title: "Transactions categorized.", copy: "Uncategorized and miscategorized entries sorted into the right accounts." },
+	{
+		title: "Duplicates and leftovers cleared.",
+		copy: "Double entries, stale undeposited funds and old open items found and resolved.",
+	},
+	{
+		title: "Invoices and bills matched.",
+		copy: "What customers owe you and what you owe vendors, tied to the payments that settled them.",
+	},
+	{ title: "A short written summary.", copy: "What I found, what I changed and anything your CPA should know." },
+];
+
+const cleanupSteps = [
+	{ title: "A free 20-minute call.", copy: "You tell me where the books stand and what is due." },
+	{
+		title: "I review the file.",
+		copy: "With access to QuickBooks and your bank and card statements, I see how many months need attention and what each one needs.",
+	},
+	{ title: "A written quote.", copy: "I outline the work and give you a fixed price before anything starts." },
+	{
+		title: "Deposit, then the work.",
+		copy: "A 50% deposit starts the project. I come back once with a list of questions rather than a stream of them.",
+	},
+	{
+		title: "Handover.",
+		copy: "Reconciled books and a short written summary of what I found, what I changed and anything your CPA should know.",
+	},
+];
+
+const monthlyWork = [
+	{ title: "Reconciliations.", copy: "Every account, every month." },
+	{ title: "Invoicing and collections.", copy: "I send invoices on schedule and follow up on the ones that are late." },
+	{ title: "Bills and payroll.", copy: "I enter and pay vendor bills on schedule and run payroll in QuickBooks." },
+	{
+		title: "Month-end reports.",
+		copy: "A profit and loss statement and balance sheet each month, with a few lines on what changed.",
+	},
+];
+
+const plans = [
+	{ hours: 5, price: 180 },
+	{ hours: 10, price: 330 },
+	{ hours: 20, price: 620 },
+	{ hours: 30, price: 900 },
+];
+
+const faqs = [
+	{
+		q: "How much does a bookkeeping cleanup cost?",
+		a: "It depends on the file. A cleanup is a fixed-price project: I review the file, outline what needs attention and give you a written quote before work begins. Smaller cleanups may be quoted below $350. Quoted project work starts with a 50% deposit.",
+	},
+	{
+		q: "Do I have to sign up for monthly bookkeeping after the cleanup?",
+		a: "No. The cleanup stands on its own. If you want the books kept current after it, monthly plans start at $180 for five hours and run month to month.",
+	},
+	{
+		q: "What does the $180 plan cover?",
+		a: "Five hours of shared support a month, not a fixed list of bookkeeping tasks. You can spend the hours on bookkeeping, operations support or both. I recommend a plan after reviewing your accounts, transaction volume, payroll and other recurring work.",
+	},
+	{
+		q: "What software do you use?",
+		a: "QuickBooks Online. If your books are kept somewhere else, bring it up on the call.",
+	},
+	{
+		q: "Do you file taxes?",
+		a: "No. I keep the books your CPA works from and send them what they need. Tax filings and tax advice stay with your CPA.",
+	},
+	{
+		q: "Can my bookkeeping hours cover other work?",
+		a: "Yes. Bookkeeping runs on the same plans as my operations support, so unused hours can go to vendor follow-up, invoicing, documenting a process or other back-office work.",
+	},
+	{
+		q: "Do you work with businesses outside Iowa?",
+		a: "Yes. All of my work is remote, for small businesses anywhere in the US.",
+	},
+];
+
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: "Bookkeeping cleanup and monthly bookkeeping",
+	serviceType: "Bookkeeping",
+	url: "https://methodandmeasure.com/bookkeeping",
+	provider: { "@id": "https://methodandmeasure.com/#business" },
+	areaServed: { "@type": "Country", name: "United States" },
+	offers: [
+		{
+			"@type": "Offer",
+			name: "Bookkeeping cleanup",
+			description: "One-time fixed-price project, quoted after a review of the file.",
+		},
+		{
+			"@type": "Offer",
+			name: "Monthly bookkeeping on shared support plans",
+			priceSpecification: {
+				"@type": "UnitPriceSpecification",
+				minPrice: 180,
+				maxPrice: 900,
+				priceCurrency: "USD",
+				unitText: "MONTH",
+			},
+		},
+	],
+};
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((f) => ({
+		"@type": "Question",
+		name: f.q,
+		acceptedAnswer: { "@type": "Answer", text: f.a },
+	})),
+};
+
+const cardTitle = "font-sans text-sm tracking-editorial uppercase text-brand-black font-medium";
+const body = "font-sans text-sm leading-relaxed text-brand-black/80";
+const h2 = "font-serif text-3xl md:text-4xl text-brand-black leading-tight";
+---
+
+<Layout
+	title="Bookkeeping Cleanup and Monthly Bookkeeping Services | Method & Measure"
+	description="QuickBooks cleanup quoted by scope, then monthly bookkeeping through shared support plans from $180 for five hours. Reconciliations, payroll and month-end reports. Free 20-minute call."
+	showBooking={true}
+>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+	<main>
+		<!-- INTRO -->
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-10 lg:px-8 lg:pt-10 lg:pb-12">
+			<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Bookkeeping</p>
+			<div class="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+				<h1 class="font-serif text-4xl md:text-5xl text-brand-black leading-tight lg:col-span-7">
+					Monthly bookkeeping services that keep your books current and useful.
+				</h1>
+				<div class="lg:col-span-5">
+					<p class="font-sans text-base leading-relaxed text-brand-black/80">
+						If your books are behind, I catch them up first. Then I keep them current every month, so what
+						QuickBooks says matches the bank and you can make decisions from it.
+					</p>
+					<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+						<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+						<a href={INQUIRY_URL} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or send an inquiry</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- START HERE: THE CLEANUP -->
+		<section class="bg-brand-card py-12 lg:py-14 border-y border-brand-border">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<h2 class={h2}>Start here: the cleanup</h2>
+				<p class={`mt-3 max-w-2xl ${body}`}>
+					Most owners who call me are not looking for a bookkeeper yet. They are looking at months of uncategorized
+					transactions, a bank balance that does not match the books, and a tax deadline. The cleanup fixes that
+					once, at a fixed price.
+				</p>
+				<ul class="mt-8 grid grid-cols-1 border-t border-brand-border sm:grid-cols-2 lg:grid-cols-3">
+					{
+						cleanupCovers.map((item) => (
+							<li class="flex flex-col gap-2 border-b border-brand-border py-6 sm:pr-8">
+								<h3 class={cardTitle}>{item.title}</h3>
+								<p class={body}>{item.copy}</p>
+							</li>
+						))
+					}
+				</ul>
+				<p class={`mt-8 max-w-2xl ${body}`}>
+					A cleanup is a one-time, fixed-price project. I review the file, outline what needs attention and give you
+					a written quote before work begins. Smaller cleanups may be quoted below $350. There is no monthly plan
+					requirement afterward. Like all my quoted project work, it starts with a 50% deposit.
+				</p>
+			</div>
+		</section>
+
+		<!-- HOW A CLEANUP WORKS -->
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-5">
+					<h2 class={h2}>How a cleanup works</h2>
+					<p class={`mt-3 ${body}`}>
+						What I need from you: access to QuickBooks, statements for every bank and card account for the months
+						behind, and answers to my list of questions.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<ol class="flex flex-col divide-y divide-brand-border border-y border-brand-border">
+						{
+							cleanupSteps.map((step, i) => (
+								<li class="grid grid-cols-[2.5rem_1fr] gap-2 py-4">
+									<span class="font-serif text-xl italic text-brand-olive">{String(i + 1).padStart(2, "0")}</span>
+									<p class={body}>
+										<span class="font-medium text-brand-black">{step.title}</span> {step.copy}
+									</p>
+								</li>
+							))
+						}
+					</ol>
+				</div>
+			</div>
+		</section>
+
+		<!-- THEN: MONTHLY BOOKKEEPING -->
+		<section class="bg-brand-olive text-brand-cream py-12 lg:py-14">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+					<div class="lg:col-span-5">
+						<h2 class="font-serif text-3xl md:text-4xl text-brand-cream leading-tight">Then: monthly bookkeeping</h2>
+						<p class="mt-3 font-sans text-sm leading-relaxed text-brand-cream/90">
+							Once the books are current, monthly bookkeeping keeps them that way. It runs on the same plans as my
+							ongoing support. You can use your hours for bookkeeping, operations support or both. Plans start at
+							$180 for five hours a month.
+						</p>
+					</div>
+					<ul class="grid grid-cols-1 border-t border-white/25 sm:grid-cols-2 lg:col-span-7">
+						{
+							monthlyWork.map((item) => (
+								<li class="flex flex-col gap-2 border-b border-white/25 py-5 sm:pr-6">
+									<h3 class="font-sans text-xs tracking-editorial uppercase text-brand-cream font-medium">{item.title}</h3>
+									<p class="font-sans text-sm leading-relaxed text-brand-cream/90">{item.copy}</p>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<p class="mt-8 max-w-2xl font-sans text-sm leading-relaxed text-brand-cream/90">
+					$180 buys five hours of shared support, not a fixed list of bookkeeping tasks. I recommend a plan after
+					reviewing your accounts, transaction volume, payroll and other recurring work.
+				</p>
+
+				<ul class="mt-6 grid grid-cols-2 border-y border-white/25 lg:grid-cols-4">
+					{
+						plans.map((plan, i) => (
+							<li
+								class:list={[
+									"py-5",
+									i % 2 === 1 && "border-l border-white/25 pl-6",
+									i >= 2 && "border-t border-white/25 lg:border-t-0",
+									i === 2 && "lg:border-l lg:border-white/25 lg:pl-6",
+									i % 2 === 0 && "pr-6",
+								]}
+							>
+								<h3 class="font-sans text-xs tracking-editorial uppercase text-brand-cream font-medium">{plan.hours} hours a month</h3>
+								<p class="mt-2 font-serif text-3xl text-brand-cream">${plan.price}</p>
+								<p class="mt-1 font-sans text-xs text-brand-cream/80">Works out to ${plan.price / plan.hours} an hour</p>
+							</li>
+						))
+					}
+				</ul>
+
+				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-brand-cream/90">
+					Plans are billed in advance on the 1st and run month to month. Unused hours roll over one month. Extra
+					hours are billed at your plan's hourly rate plus $5, and if they look likely to continue I will recommend a
+					larger plan. These are introductory rates: if you start by March 31, 2027, your plan price holds for 12
+					months.
+				</p>
+
+				<div class="mt-8">
+					<a
+						href="/pricing"
+						class="font-sans text-xs uppercase tracking-editorial text-brand-cream border-b border-brand-cream pb-0.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+					>
+						See plans and prices →
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- NEW BUSINESS -->
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+				<h2 class={`${h2} lg:col-span-5`}>New business? Set it up right the first time</h2>
+				<p class={`${body} lg:col-span-7`}>
+					If you are just starting, I set up QuickBooks with a chart of accounts that fits how your business makes
+					and spends money, connect the bank feeds and write the rules that keep categories consistent. Setup is
+					quoted as a project. Once the business is running, the books move onto a monthly plan alongside any{" "}
+					<a href="/operations-support" class={textLink}>operations support</a> you need.
+				</p>
+			</div>
+		</section>
+
+		<!-- EXAMPLE -->
+		<section class="bg-brand-olive text-brand-cream py-12 lg:py-14">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+				<div class="lg:col-span-4">
+					<p class="font-mono text-xs tracking-editorial uppercase text-brand-cream/75">An example</p>
+					<p class="mt-2 font-sans text-sm text-brand-cream/85">Restaurant and bar</p>
+				</div>
+				<div class="lg:col-span-8">
+					<h2 class="font-serif text-3xl leading-snug">First P&amp;L. Then the menu changed.</h2>
+					<p class="mt-3 max-w-xl font-sans text-sm leading-relaxed text-brand-cream/90">
+						Built the business's first inventory system and profit and loss statement. With real numbers to work
+						from, the menu and systems were revised and thousands in losses were cut.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- WHO I AM -->
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+				<h2 class={`${h2} lg:col-span-5`}>Who I am</h2>
+				<p class={`${body} lg:col-span-7`}>
+					I am a QuickBooks Certified ProAdvisor and a former Chief Operating Officer of a restaurant group. I keep
+					the books your CPA works from. I do not file taxes or give tax advice, and I will tell you when a question
+					belongs with your CPA.
+				</p>
+			</div>
+		</section>
+
+		<!-- QUESTIONS -->
+		<section class="bg-brand-card py-12 lg:py-14 border-y border-brand-border">
+			<div class="mx-auto max-w-7xl px-6 lg:px-8">
+				<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+					<h2 class={`${h2} lg:col-span-5`}>Questions</h2>
+					<dl class="flex flex-col divide-y divide-brand-border border-y border-brand-border lg:col-span-7">
+						{
+							faqs.map((f) => (
+								<div class="py-5">
+									<dt class={cardTitle}>{f.q}</dt>
+									<dd class={`mt-2 ${body}`}>{f.a}</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- CLOSE -->
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+				<div class="max-w-xl">
+					<h2 class="font-serif text-3xl text-brand-black leading-tight">Start with a 20-minute call.</h2>
+					<p class={`mt-3 ${body}`}>
+						Tell me where the books stand. I will tell you what a cleanup would cover and which plan fits after it.
+						Every engagement starts with a free call and a written scope.
+					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+					<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class={primaryButton}>{BOOKING_LABEL}</a>
+					<a href="/pricing" class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>See plans and prices</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
