@@ -1,0 +1,207 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getProduct, formatPrice } from "../lib/products";
+import { textLink, primaryButton } from "../lib/links";
+
+const basic = getProduct("food-cost-calculator");
+const pro = getProduct("food-cost-calculator-pro");
+const setup = getProduct("food-cost-setup");
+
+const faqs = [
+	{
+		q: "How do you calculate food cost percentage?",
+		a: "Divide the cost of the ingredients in one portion by the menu price of that portion, then multiply by 100. A plate that costs $3.00 to make and sells for $12.00 runs a 25% food cost.",
+	},
+	{
+		q: "What is a good food cost percentage?",
+		a: "Many restaurants aim for somewhere between 25% and 35%, but the right target depends on the concept, the price point and labor. Set your own target and price each dish against it.",
+	},
+	{
+		q: "How do you price a menu item from a target food cost?",
+		a: "Divide the plate cost by the target percentage. A $3.00 plate at a 30% target needs a price of $10.00. This calculator rounds the result up to the next 25 cents.",
+	},
+	{
+		q: "Why does my actual food cost run higher than this number?",
+		a: "This is the theoretical cost of one portion as written. Trim, waste, over-portioning, comps and supplier price changes all push the real number up, which is why costs need checking when prices move.",
+	},
+];
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const label = "font-mono text-[0.7rem] tracking-editorial uppercase text-brand-muted";
+const input =
+	"w-full border border-brand-border bg-white px-3 py-2 font-sans text-sm text-brand-black focus:border-brand-olive focus:outline-2 focus:outline-brand-olive/30";
+const body = "font-sans text-sm leading-relaxed text-brand-black/80";
+const h2 = "font-serif text-3xl md:text-4xl text-brand-black leading-tight";
+---
+
+<Layout
+	title="Free Food Cost Percentage Calculator | Method & Measure"
+	description="Work out the cost of a plate, its food cost percentage and a menu price that hits your target. Free, no sign-up, works in your browser."
+>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+	<main>
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-10 lg:px-8 lg:pt-10">
+			<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Free calculator</p>
+			<h1 class="mt-3 max-w-3xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">Food cost percentage calculator</h1>
+			<p class={`mt-4 max-w-2xl ${body}`}>
+				Food cost percentage is the plate cost divided by the menu price. Enter what you pay for each ingredient and how much
+				goes on the plate, and this works out the plate cost, the food cost percentage and a price that hits your target. No
+				sign-up, and nothing you type leaves your browser.
+			</p>
+		</section>
+
+		<section class="bg-brand-card border-y border-brand-border py-10 lg:py-12">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:px-8">
+				<form id="fc-form" class="lg:col-span-7" autocomplete="off" onsubmit="return false">
+					<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">Ingredients in one portion</h2>
+					<p class={`mt-2 ${body}`}>
+						Use the same unit for pack size and amount used, such as ounces and ounces or grams and grams. Usable yield
+						covers trim, such as 85% for onions after peeling.
+					</p>
+					<div class="mt-4 hidden grid-cols-[1.6fr_1fr_1fr_1fr_0.8fr_2rem] gap-2 sm:grid">
+						<span class={label}>Ingredient</span><span class={label}>Pack price $</span><span class={label}>Pack size</span><span class={label}>Amount used</span><span class={label}>Yield %</span><span></span>
+					</div>
+					<div id="fc-rows" class="mt-2 flex flex-col gap-3"></div>
+					<button type="button" id="fc-add" class={`mt-4 font-sans text-xs uppercase tracking-editorial ${textLink}`}>+ Add an ingredient</button>
+
+					<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<label class="flex flex-col gap-1"><span class={label}>Current menu price $</span><input id="fc-price" class={input} type="number" min="0" step="0.01" inputmode="decimal" value="7.50" /></label>
+						<label class="flex flex-col gap-1"><span class={label}>Target food cost %</span><input id="fc-target" class={input} type="number" min="1" max="100" step="0.5" inputmode="decimal" value="30" /></label>
+					</div>
+				</form>
+
+				<div class="lg:col-span-5">
+					<div class="bg-brand-black p-6 text-brand-cream sm:p-8" aria-live="polite">
+						<dl class="flex flex-col gap-6">
+							<div><dt class="font-mono text-[0.7rem] tracking-editorial uppercase text-brand-cream/70">Plate cost</dt><dd id="fc-cost" class="mt-1 font-serif text-4xl">$0.00</dd></div>
+							<div><dt class="font-mono text-[0.7rem] tracking-editorial uppercase text-brand-cream/70">Food cost at your price</dt><dd id="fc-pct" class="mt-1 font-serif text-4xl">0.0%</dd><dd id="fc-note" class="mt-1 font-sans text-xs text-brand-cream/80"></dd></div>
+							<div><dt class="font-mono text-[0.7rem] tracking-editorial uppercase text-brand-cream/70">Contribution per plate</dt><dd id="fc-contrib" class="mt-1 font-serif text-4xl">$0.00</dd></div>
+							<div><dt class="font-mono text-[0.7rem] tracking-editorial uppercase text-brand-cream/70">Price for your target</dt><dd id="fc-suggest" class="mt-1 font-serif text-4xl">$0.00</dd><dd class="mt-1 font-sans text-xs text-brand-cream/80">Rounded up to the next 25 cents.</dd></div>
+						</dl>
+					</div>
+					<div class="mt-6 border border-brand-border bg-brand-cream p-6">
+						<p class="font-sans text-sm font-medium text-brand-black">Doing this for a whole menu?</p>
+						<p class={`mt-2 ${body}`}>
+							The {basic.name} does this for every dish at once, keeps your ingredient prices in one place and flags any cost that has gone stale. Excel and Google Sheets, {formatPrice(basic.price)}.
+						</p>
+						<div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+							<a href={`/shop/${basic.slug}`} class={primaryButton}>See the workbook</a>
+							<a href={`/shop/${setup.slug}`} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or have me set it up</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-5">
+					<h2 class={h2}>The formula</h2>
+				</div>
+				<div class={`flex flex-col gap-4 lg:col-span-7 ${body}`}>
+					<p><strong class="font-medium text-brand-black">Food cost % = plate cost ÷ menu price × 100</strong></p>
+					<p>
+						Plate cost is the sum of each ingredient's cost for the amount on the plate. For one ingredient, that is the pack
+						price divided by the usable part of the pack, times the amount used. A 5 lb bag of onions at $4.50 with 85% usable
+						after peeling costs $1.06 per usable pound.
+					</p>
+					<p><strong class="font-medium text-brand-black">Price for a target = plate cost ÷ target %</strong></p>
+					<p>
+						A chowder that costs $2.01 a portion, priced to a 28% target, needs $7.18, which rounds up to $7.25. That is the
+						same dish in the worked example inside the workbook.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-brand-card border-y border-brand-border py-12 lg:py-14">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+				<h2 class={`${h2} lg:col-span-5`}>Questions</h2>
+				<dl class="flex flex-col divide-y divide-brand-border border-y border-brand-border lg:col-span-7">
+					{faqs.map((f) => (
+						<div class="py-5">
+							<dt class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">{f.q}</dt>
+							<dd class={`mt-2 ${body}`}>{f.a}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+			<p class={body}>
+				Recording what sold and seeing which dishes carry the menu is in the <a href={`/shop/${pro.slug}`} class={textLink}>{pro.name}</a>. For drinks, use the <a href="/pour-cost-calculator" class={textLink}>pour cost calculator</a>.
+			</p>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const rows = document.getElementById("fc-rows")!;
+	const money = (n: number) => (isFinite(n) ? `$${n.toFixed(2)}` : "$0.00");
+	const num = (el: Element | null) => {
+		const v = parseFloat((el as HTMLInputElement | null)?.value ?? "");
+		return isFinite(v) ? v : 0;
+	};
+	const field =
+		"w-full border border-brand-border bg-white px-3 py-2 font-sans text-sm text-brand-black focus:border-brand-olive focus:outline-2 focus:outline-brand-olive/30";
+
+	function addRow(name = "", price = "", size = "", used = "", yieldPct = "100") {
+		const row = document.createElement("div");
+		row.className = "grid grid-cols-2 gap-2 border-b border-brand-border pb-3 sm:grid-cols-[1.6fr_1fr_1fr_1fr_0.8fr_2rem] sm:border-0 sm:pb-0";
+		const mob = (t: string, input: string) =>
+			`<label class="flex flex-col gap-1"><span class="sm:hidden font-mono text-[0.65rem] uppercase tracking-editorial text-brand-muted">${t}</span>${input}</label>`;
+		row.innerHTML = `
+			<input aria-label="Ingredient" class="${field} col-span-2 sm:col-span-1" type="text" placeholder="Ingredient" value="${name}" />
+			${mob("Pack price $", `<input aria-label="Pack price in dollars" class="${field}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Pack price $" value="${price}" data-k="price" />`)}
+			${mob("Pack size", `<input aria-label="Pack size" class="${field}" type="number" min="0" step="any" inputmode="decimal" placeholder="Pack size" value="${size}" data-k="size" />`)}
+			${mob("Amount used", `<input aria-label="Amount used" class="${field}" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount used" value="${used}" data-k="used" />`)}
+			${mob("Yield %", `<input aria-label="Usable yield percent" class="${field}" type="number" min="1" max="100" step="1" inputmode="decimal" placeholder="Yield %" value="${yieldPct}" data-k="yield" />`)}
+			<button type="button" aria-label="Remove ingredient" class="col-span-2 justify-self-end font-sans text-xs uppercase tracking-editorial text-brand-muted hover:text-brand-black sm:col-span-1 sm:justify-self-center sm:text-lg sm:normal-case sm:tracking-normal"><span class="sm:hidden">Remove</span><span class="hidden sm:inline">×</span></button>`;
+		row.querySelector("button")!.addEventListener("click", () => {
+			row.remove();
+			calc();
+		});
+		rows.appendChild(row);
+	}
+
+	function calc() {
+		let cost = 0;
+		rows.querySelectorAll(":scope > div").forEach((r) => {
+			const price = num(r.querySelector('[data-k="price"]'));
+			const size = num(r.querySelector('[data-k="size"]'));
+			const used = num(r.querySelector('[data-k="used"]'));
+			const y = num(r.querySelector('[data-k="yield"]')) || 100;
+			if (size > 0) cost += (price / (size * (y / 100))) * used;
+		});
+		const price = num(document.getElementById("fc-price"));
+		const target = num(document.getElementById("fc-target"));
+		const pct = price > 0 ? (cost / price) * 100 : 0;
+		const suggest = target > 0 ? Math.ceil((cost / (target / 100)) * 4 - 1e-9) / 4 : 0;
+		document.getElementById("fc-cost")!.textContent = money(cost);
+		document.getElementById("fc-pct")!.textContent = `${pct.toFixed(1)}%`;
+		document.getElementById("fc-contrib")!.textContent = money(price - cost);
+		document.getElementById("fc-suggest")!.textContent = money(suggest);
+		const note = document.getElementById("fc-note")!;
+		note.textContent =
+			price > 0 && target > 0 ? (pct > target ? `Above your ${target}% target.` : `Within your ${target}% target.`) : "";
+	}
+
+	addRow("Chicken thigh, boneless", "24.00", "160", "6", "90");
+	addRow("Rice", "18.00", "800", "4", "100");
+	addRow("Seasonal vegetables", "30.00", "320", "4", "85");
+	addRow("House sauce, batch", "8.00", "32", "2", "100");
+	document.getElementById("fc-add")!.addEventListener("click", () => {
+		addRow();
+		calc();
+	});
+	document.getElementById("fc-form")!.addEventListener("input", calc);
+	calc();
+</script>

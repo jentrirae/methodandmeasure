@@ -1,0 +1,210 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getProduct, formatPrice } from "../lib/products";
+import { textLink, primaryButton } from "../lib/links";
+
+const basic = getProduct("bar-pour-cost-calculator");
+const pro = getProduct("cocktail-batch-builder-pro");
+const setup = getProduct("bar-pour-cost-setup");
+
+const faqs = [
+	{
+		q: "How do you calculate pour cost?",
+		a: "Divide what the liquor in one drink costs you by the drink's menu price, then multiply by 100. A pour that costs $2.00 and sells for $10.00 runs a 20% pour cost.",
+	},
+	{
+		q: "What is a good pour cost percentage?",
+		a: "Many bars aim for roughly 18% to 24% on spirits and cocktails, with wine by the glass and draft beer often running higher. Set a target for each category and price against it.",
+	},
+	{
+		q: "How many ounces are in a 750 mL bottle?",
+		a: "About 25.4 fluid ounces. At a 1.5 ounce pour, that is about 16 drinks before any spillage or over-pouring.",
+	},
+	{
+		q: "Should mixers and garnish count in pour cost?",
+		a: "Yes, if you want the real cost of the drink. Add them as other ingredients here. Many bars track liquor-only pour cost for inventory and full drink cost for pricing.",
+	},
+];
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const label = "font-mono text-[0.7rem] tracking-editorial uppercase text-brand-muted";
+const input =
+	"w-full border border-brand-border bg-white px-3 py-2 font-sans text-sm text-brand-black focus:border-brand-olive focus:outline-2 focus:outline-brand-olive/30";
+const body = "font-sans text-sm leading-relaxed text-brand-black/80";
+const h2 = "font-serif text-3xl md:text-4xl text-brand-black leading-tight";
+const out = "font-mono text-[0.7rem] tracking-editorial uppercase text-brand-cream/70";
+---
+
+<Layout
+	title="Free Pour Cost Calculator for Bars and Cocktails | Method & Measure"
+	description="Work out the cost of a pour or a cocktail, its pour cost percentage and a price that hits your target. Free, no sign-up, works in your browser."
+>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+	<main>
+		<section class="mx-auto max-w-7xl px-6 pt-8 pb-10 lg:px-8 lg:pt-10">
+			<p class="font-mono text-xs tracking-editorial uppercase text-brand-olive">Free calculator</p>
+			<h1 class="mt-3 max-w-3xl font-serif text-4xl md:text-5xl text-brand-black leading-tight">Pour cost calculator</h1>
+			<p class={`mt-4 max-w-2xl ${body}`}>
+				Pour cost is what the drink costs you divided by its menu price. Enter the bottle price, bottle size and pour, add any
+				mixers or garnish, and this works out the cost per drink, the pour cost percentage and a price that hits your target.
+				No sign-up, and nothing you type leaves your browser.
+			</p>
+		</section>
+
+		<section class="bg-brand-card border-y border-brand-border py-10 lg:py-12">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:px-8">
+				<form id="pc-form" class="lg:col-span-7" autocomplete="off" onsubmit="return false">
+					<h2 class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">The spirit</h2>
+					<div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+						<label class="flex flex-col gap-1"><span class={label}>Bottle price $</span><input id="pc-bottle" class={input} type="number" min="0" step="0.01" inputmode="decimal" value="24.00" /></label>
+						<label class="flex flex-col gap-1"><span class={label}>Bottle size</span>
+							<select id="pc-size" class={input}>
+								<option value="750">750 mL</option>
+								<option value="1000">1 L</option>
+								<option value="1750">1.75 L</option>
+								<option value="375">375 mL</option>
+							</select>
+						</label>
+						<label class="flex flex-col gap-1"><span class={label}>Pour, oz</span><input id="pc-pour" class={input} type="number" min="0" step="0.25" inputmode="decimal" value="1.5" /></label>
+					</div>
+
+					<h2 class="mt-8 font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">Other ingredients in the drink</h2>
+					<p class={`mt-2 ${body}`}>Mixers, juice, syrup and garnish, each as its cost in one drink.</p>
+					<div id="pc-rows" class="mt-3 flex flex-col gap-3"></div>
+					<button type="button" id="pc-add" class={`mt-4 font-sans text-xs uppercase tracking-editorial ${textLink}`}>+ Add an ingredient</button>
+
+					<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<label class="flex flex-col gap-1"><span class={label}>Current menu price $</span><input id="pc-price" class={input} type="number" min="0" step="0.25" inputmode="decimal" value="11.00" /></label>
+						<label class="flex flex-col gap-1"><span class={label}>Target pour cost %</span><input id="pc-target" class={input} type="number" min="1" max="100" step="0.5" inputmode="decimal" value="20" /></label>
+					</div>
+				</form>
+
+				<div class="lg:col-span-5">
+					<div class="bg-brand-black p-6 text-brand-cream sm:p-8" aria-live="polite">
+						<dl class="flex flex-col gap-6">
+							<div><dt class={out}>Spirit cost per pour</dt><dd id="pc-spirit" class="mt-1 font-serif text-4xl">$0.00</dd><dd id="pc-per-oz" class="mt-1 font-sans text-xs text-brand-cream/80"></dd></div>
+							<div><dt class={out}>Cost per drink</dt><dd id="pc-cost" class="mt-1 font-serif text-4xl">$0.00</dd></div>
+							<div><dt class={out}>Pour cost at your price</dt><dd id="pc-pct" class="mt-1 font-serif text-4xl">0.0%</dd><dd id="pc-note" class="mt-1 font-sans text-xs text-brand-cream/80"></dd></div>
+							<div><dt class={out}>Price for your target</dt><dd id="pc-suggest" class="mt-1 font-serif text-4xl">$0.00</dd><dd class="mt-1 font-sans text-xs text-brand-cream/80">Rounded up to the next 25 cents.</dd></div>
+						</dl>
+					</div>
+					<div class="mt-6 border border-brand-border bg-brand-cream p-6">
+						<p class="font-sans text-sm font-medium text-brand-black">Doing this for the whole bar?</p>
+						<p class={`mt-2 ${body}`}>
+							The {basic.name} costs every cocktail, shot, glass of wine and pint from one inventory list, with a shelf count and a flag when pour cost drifts. Excel and Google Sheets, {formatPrice(basic.price)}.
+						</p>
+						<div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+							<a href={`/shop/${basic.slug}`} class={primaryButton}>See the workbook</a>
+							<a href={`/shop/${setup.slug}`} class={`font-sans text-xs uppercase tracking-editorial ${textLink}`}>Or have me set it up</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-5">
+					<h2 class={h2}>The formula</h2>
+				</div>
+				<div class={`flex flex-col gap-4 lg:col-span-7 ${body}`}>
+					<p><strong class="font-medium text-brand-black">Pour cost % = cost per drink ÷ menu price × 100</strong></p>
+					<p>
+						Cost per ounce is the bottle price divided by the ounces in the bottle. A 750 mL bottle holds about 25.4 ounces, so a
+						$24.00 bottle costs about $0.95 an ounce and a 1.5 ounce pour costs $1.42.
+					</p>
+					<p><strong class="font-medium text-brand-black">Price for a target = cost per drink ÷ target %</strong></p>
+					<p>
+						A Margarita that costs $3.37 to make, priced to a 20% target, needs $16.85, which rounds up to $17.00. That is the
+						same drink in the worked example inside the workbook.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-brand-card border-y border-brand-border py-12 lg:py-14">
+			<div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+				<h2 class={`${h2} lg:col-span-5`}>Questions</h2>
+				<dl class="flex flex-col divide-y divide-brand-border border-y border-brand-border lg:col-span-7">
+					{faqs.map((f) => (
+						<div class="py-5">
+							<dt class="font-sans text-sm tracking-editorial uppercase text-brand-black font-medium">{f.q}</dt>
+							<dd class={`mt-2 ${body}`}>{f.a}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+			<p class={body}>
+				Scaling a cocktail into a batch and seeing which drinks carry the menu is in the <a href={`/shop/${pro.slug}`} class={textLink}>{pro.name}</a>. For plates, use the <a href="/food-cost-percentage-calculator" class={textLink}>food cost percentage calculator</a>.
+			</p>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const ML_PER_OZ = 29.5735;
+	const rows = document.getElementById("pc-rows")!;
+	const money = (n: number) => (isFinite(n) ? `$${n.toFixed(2)}` : "$0.00");
+	const num = (id: string | Element | null) => {
+		const el = typeof id === "string" ? document.getElementById(id) : id;
+		const v = parseFloat((el as HTMLInputElement | null)?.value ?? "");
+		return isFinite(v) ? v : 0;
+	};
+	const field =
+		"w-full border border-brand-border bg-white px-3 py-2 font-sans text-sm text-brand-black focus:border-brand-olive focus:outline-2 focus:outline-brand-olive/30";
+
+	function addRow(name = "", cost = "") {
+		const row = document.createElement("div");
+		row.className = "grid grid-cols-[1fr_8rem_2rem] gap-2";
+		row.innerHTML = `
+			<input aria-label="Ingredient" class="${field}" type="text" placeholder="Ingredient" value="${name}" />
+			<input aria-label="Cost in this drink, dollars" class="${field}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Cost $" value="${cost}" data-k="cost" />
+			<button type="button" aria-label="Remove ingredient" class="font-sans text-lg text-brand-muted hover:text-brand-black">×</button>`;
+		row.querySelector("button")!.addEventListener("click", () => {
+			row.remove();
+			calc();
+		});
+		rows.appendChild(row);
+	}
+
+	function calc() {
+		const oz = num("pc-size") / ML_PER_OZ;
+		const perOz = oz > 0 ? num("pc-bottle") / oz : 0;
+		const spirit = perOz * num("pc-pour");
+		let other = 0;
+		rows.querySelectorAll('[data-k="cost"]').forEach((el) => (other += num(el)));
+		const cost = spirit + other;
+		const price = num("pc-price");
+		const target = num("pc-target");
+		const pct = price > 0 ? (cost / price) * 100 : 0;
+		const suggest = target > 0 ? Math.ceil((cost / (target / 100)) * 4 - 1e-9) / 4 : 0;
+		document.getElementById("pc-spirit")!.textContent = money(spirit);
+		document.getElementById("pc-per-oz")!.textContent = oz > 0 ? `${money(perOz)} an ounce, ${oz.toFixed(1)} oz in the bottle` : "";
+		document.getElementById("pc-cost")!.textContent = money(cost);
+		document.getElementById("pc-pct")!.textContent = `${pct.toFixed(1)}%`;
+		document.getElementById("pc-suggest")!.textContent = money(suggest);
+		document.getElementById("pc-note")!.textContent =
+			price > 0 && target > 0 ? (pct > target ? `Above your ${target}% target.` : `Within your ${target}% target.`) : "";
+	}
+
+	addRow("Lime juice, 1 oz", "0.30");
+	addRow("Simple syrup, 0.75 oz", "0.08");
+	addRow("Lime wheel garnish", "0.10");
+	document.getElementById("pc-add")!.addEventListener("click", () => {
+		addRow();
+		calc();
+	});
+	document.getElementById("pc-form")!.addEventListener("input", calc);
+	document.getElementById("pc-size")!.addEventListener("change", calc);
+	calc();
+</script>

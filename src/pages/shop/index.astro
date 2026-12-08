@@ -9,6 +9,7 @@ import { textLink } from "../../lib/links";
 
 const food = products.filter((p) => p.group === "food");
 const bar = products.filter((p) => p.group === "bar");
+const bundles = products.filter((p) => p.group === "bundle");
 const freelance = getProduct("hourly-rate-calculator");
 const setups = products.filter((p) => p.group === "setup");
 
@@ -80,6 +81,11 @@ const groupLabel = "font-sans text-sm tracking-editorial uppercase text-brand-bl
 		<!-- COSTING -->
 		<section id="cost-my-menu" class="bg-brand-card py-12 lg:py-14 border-y border-brand-border scroll-mt-4">
 			<div class="mx-auto flex max-w-7xl flex-col gap-12 px-6 lg:px-8">
+				<p class="font-sans text-sm leading-relaxed text-brand-black/80">
+					Need one number before a whole workbook? Try the free
+					<a href="/food-cost-percentage-calculator" class={textLink}>food cost percentage calculator</a> or the free
+					<a href="/pour-cost-calculator" class={textLink}>pour cost calculator</a>.
+				</p>
 				<div>
 					<h2 class={groupLabel}>Food costing</h2>
 					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
@@ -90,6 +96,15 @@ const groupLabel = "font-sans text-sm tracking-editorial uppercase text-brand-bl
 					<h2 class={groupLabel}>Bar costing</h2>
 					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
 						{bar.map((product) => <ProductCard product={product} />)}
+					</div>
+				</div>
+				<div class="border-t border-brand-border pt-12">
+					<h2 class={groupLabel}>Food and bar together</h2>
+					<p class="mt-3 max-w-xl font-sans text-sm leading-relaxed text-brand-black/80">
+						Both workbooks of the same edition in one download, for less than buying them separately.
+					</p>
+					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
+						{bundles.map((product) => <ProductCard product={product} />)}
 					</div>
 				</div>
 			</div>

@@ -52,6 +52,8 @@ const {
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<!-- Vercel Web Analytics: cookieless page view counts. Turned on in the Vercel project under Analytics. -->
+		{import.meta.env.PROD && <script defer src="/_vercel/insights/script.js"></script>}
 		<slot name="head" />
 	</head>
 	<body class="bg-brand-cream font-sans antialiased">

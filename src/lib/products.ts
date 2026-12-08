@@ -26,7 +26,7 @@ export interface Product {
 	/** Price in US dollars. */
 	price: number;
 	payhipKey: string;
-	group: "food" | "bar" | "services" | "setup";
+	group: "food" | "bar" | "bundle" | "services" | "setup";
 	/** One-sentence summary, used under the H1, on cards and as the meta description. */
 	summary: string;
 	/** The draft's Description section, kept as plain text and rendered by src/lib/description.ts. */
@@ -117,6 +117,10 @@ WHAT THIS DOES NOT DO
 
 Recording what sold, menu engineering, supplier price history and a labor and overhead view are in the Pro edition, sold separately.
 
+PREFER IT DONE FOR YOU
+
+The Done For You Food Cost Setup Service builds a completed Pro workbook from your own costs and recipes. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off the setup.
+
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
 LICENSE For use in one business. Not for resale, sharing or redistribution.
@@ -205,6 +209,10 @@ WHAT THIS DOES NOT DO
   - Snapshots are saved by hand, not captured automatically
   - Scenario figures are estimates. Adopting a price is something you do yourself
 
+PREFER IT DONE FOR YOU
+
+The Done For You Food Cost Setup Service builds this Pro workbook from your own costs and recipes. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off the setup.
+
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
 LICENSE For use in one business. Not for resale, sharing or redistribution.
@@ -280,6 +288,10 @@ WHAT THIS DOES NOT DO
   - No POS import, and no labor cost per drink
 
 Scaling a batch, recording what sold and tracking supplier prices are in the Pro edition, sold separately.
+
+PREFER IT DONE FOR YOU
+
+The Done For You Bar Pour Cost Setup Service builds a completed Pro workbook from your own bottle costs and specs. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off the setup.
 
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
@@ -378,6 +390,10 @@ WHAT THIS DOES NOT DO
   - No POS import, and no labor cost per drink
   - Snapshots are saved by hand, not captured automatically
   - Scenario figures are estimates. Adopting a price is something you do yourself
+
+PREFER IT DONE FOR YOU
+
+The Done For You Bar Pour Cost Setup Service builds this Pro workbook from your own bottle costs and specs. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off the setup.
 
 HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Using Google Sheets? Open the PDF in your download and click Make a copy. The copy is saved to your own Google Drive.
 
@@ -641,9 +657,164 @@ QUESTIONS Email hello@methodandmeasure.com before you order if you are not sure 
 	},
 ];
 
+// ------------------------------------------------------------------ bundles
+// Two workbooks bought together, same edition only (Food Basic with Bar Basic, Food Pro with Bar Pro).
+// Photos 03 onward are the component workbooks' own listing photos, so their alt text is reused.
+function altOf(slug: string, photo: number): string {
+	return getProduct(slug).alts[photo - 1];
+}
+
+const BUNDLE_NOTE = "Secure checkout. No account needed. Both workbooks arrive by email right after payment, in one download.";
+
+products.push(
+	{
+		slug: "food-and-bar-costing-bundle",
+		name: "Food and Bar Costing Bundle — Basic",
+		difference: "Both Basic workbooks, food and bar, for $11.99 instead of $15.98 bought separately.",
+		highlights: [
+			{ label: "Clam chowder, per portion", value: "$2.01" },
+			{ label: "Margarita, per drink", value: "$3.37" },
+			{ label: "Bought separately", value: "$15.98" },
+		],
+		title:
+			"Food Cost and Bar Pour Cost Calculator Bundle, Recipe Costing and Cocktail Pricing Spreadsheets, Excel and Google Sheets",
+		price: 11.99,
+		payhipKey: "qDWBS",
+		group: "bundle",
+		summary: "Cost every dish and every drink, with both Basic workbooks in one download.",
+		related: ["food-cost-calculator", "bar-pour-cost-calculator"],
+		deliveryNote: BUNDLE_NOTE,
+		alts: [
+			"Cost the menu and the bar: the Food and Bar Costing Basic bundle, with the Menu Pricing tab from the food workbook above the Drink Pricing tab from the bar workbook",
+			"What you get: the food and bar Basic workbooks, each as a worked example and an empty starter, plus Google Sheets instructions for both",
+			altOf("food-cost-calculator", 4),
+			altOf("food-cost-calculator", 6),
+			altOf("food-cost-calculator", 7),
+			altOf("bar-pour-cost-calculator", 5),
+			altOf("bar-pour-cost-calculator", 6),
+			altOf("bar-pour-cost-calculator", 7),
+			altOf("food-cost-calculator", 8),
+		],
+		description: `Cost every dish and every drink you sell. This bundle is the Food Costing Basic and Bar Costing Basic workbooks together, in one download, for $11.99 instead of $15.98.
+
+WHAT YOU GET
+
+  - Food Costing and Menu Pricing Workbook, Basic edition (.xlsx), as a worked example and an empty starter file
+  - Bar Pour Cost and Cocktail Costing Workbook, Basic edition (.xlsx), as a worked example and an empty starter file
+  - Google Sheets instructions for each workbook: a one-page PDF with Make a copy links
+  - Step-by-step Start Here and Instructions tabs built into every workbook
+
+THE FOOD WORKBOOK
+
+  - Ingredients: type what you pay and the pack size; cost per usable gram, mL or item is worked out for you, including trim loss
+  - Recipes: batch size, portion size, cooking yield and production waste, each counted once
+  - Menu Pricing: food cost per portion, food cost % and a suggested price for every dish
+  - Recipe Cards, Cost Trace and a Health Check tab
+
+THE BAR WORKBOOK
+
+  - Inventory: cost per ounce worked out from what you pay, with a shelf count and an ORDER flag below par
+  - Cocktails and house batch items: cost per drink including garnish, pour cost % and a suggested price
+  - Pours: shots, wine by the glass or bottle, draft pints and bottled beer, each with its own target
+  - Drink Pricing, Summary, Drink Cards, Cost Trace and a Health Check tab
+
+The full detail for each workbook is on its own page in the shop.
+
+WHAT YOU NEED
+
+  - Microsoft Excel 2016 or later (Windows or Mac), Microsoft 365, or a free Google account for Google Sheets
+  - Designed for a desktop or laptop
+  - No macros, add-ons or subscriptions
+
+PREFER IT DONE FOR YOU
+
+The done-for-you setups build a completed Pro workbook from your own costs and recipes or bottle costs and specs. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off a setup.
+
+HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Both workbooks are in one zip file, each in its own folder. Using Google Sheets? Open the PDF in each folder and click Make a copy.
+
+LICENSE For use in one business. Not for resale, sharing or redistribution.
+
+The workbooks do arithmetic on the numbers you enter. They are not financial, tax or business advice.
+
+QUESTIONS Email hello@methodandmeasure.com. If a file will not open, I will help you get it working.`,
+	},
+	{
+		slug: "food-and-bar-costing-pro-bundle",
+		name: "Food and Bar Costing Bundle — Pro",
+		difference: "Both Pro workbooks, food and bar, for $22.99 instead of $29.98 bought separately.",
+		highlights: [
+			{ label: "Braised beef chuck", value: "Star" },
+			{ label: "Moscow Mule batch of 12", value: "$16.84" },
+			{ label: "Bought separately", value: "$29.98" },
+		],
+		title:
+			"Menu Engineering and Cocktail Batch Builder PRO Bundle, Food Cost and Bar Pour Cost Spreadsheets, Excel and Google Sheets",
+		price: 22.99,
+		payhipKey: "ivuUz",
+		group: "bundle",
+		summary: "Cost the whole menu and the whole bar, then see which dishes and drinks carry it.",
+		related: ["food-cost-calculator-pro", "cocktail-batch-builder-pro"],
+		deliveryNote: BUNDLE_NOTE,
+		alts: [
+			"Cost it all, then see what sells: the Food and Bar Costing Pro bundle, with the Menu Engineering tab from the food workbook beside the Batch Builder from the bar workbook",
+			"What you get: the food and bar Pro workbooks, each as a worked example and an empty starter, plus Google Sheets instructions for both",
+			altOf("food-cost-calculator-pro", 2),
+			altOf("food-cost-calculator-pro", 4),
+			altOf("food-cost-calculator-pro", 8),
+			altOf("cocktail-batch-builder-pro", 2),
+			altOf("cocktail-batch-builder-pro", 3),
+			altOf("cocktail-batch-builder-pro", 4),
+			altOf("cocktail-batch-builder-pro", 8),
+		],
+		description: `Cost the whole menu and the whole bar, then see which dishes and drinks are carrying it. This bundle is the Food Costing Pro and Bar Costing Pro workbooks together, in one download, for $22.99 instead of $29.98.
+
+WHAT YOU GET
+
+  - Menu Engineering and Food Cost Calculator, Pro edition (.xlsx), as a worked example and an empty starter file
+  - Cocktail Batch Builder and Bar Pour Cost Calculator, Pro edition (.xlsx), as a worked example and an empty starter file
+  - Google Sheets instructions for each workbook: a one-page PDF with Make a copy links
+  - Step-by-step Start Here and Instructions tabs built into every workbook
+
+THE FOOD WORKBOOK
+
+  - Everything in Food Costing Basic: ingredients, recipes, menu pricing, recipe cards and a Health Check
+  - Menu Engineering: every dish placed by how much it sells against how much it earns
+  - Prime Cost: food cost plus a labor allowance for every dish, and what is left after overhead
+  - Sales Lines, Price Trends, Snapshots, Pricing Scenarios and a period Dashboard
+
+THE BAR WORKBOOK
+
+  - Everything in Bar Costing Basic: inventory, cocktails, pours, drink pricing, drink cards and a Health Check
+  - Drink Batch Builder: scale any cocktail for service, with dilution stated before and after, and a Batch Prep Card
+  - Menu Engineering: every drink placed by how much it sells against how much it earns
+  - Price History and Price Trends, Snapshots, Pricing Scenarios and a period Dashboard
+
+The full detail for each workbook is on its own page in the shop.
+
+WHAT YOU NEED
+
+  - Microsoft Excel 2016 or later (Windows or Mac), Microsoft 365, or a free Google account for Google Sheets
+  - Designed for a desktop or laptop
+  - No macros, add-ons or subscriptions
+
+PREFER IT DONE FOR YOU
+
+The done-for-you setups build these Pro workbooks from your own costs and recipes or bottle costs and specs. Already bought a workbook? Use code SETUPCREDIT15 at checkout for $15 off a setup.
+
+HOW DELIVERY WORKS This is an instant digital download. Nothing will be shipped. Your download link appears on screen and is sent to your email. Both workbooks are in one zip file, each in its own folder. Using Google Sheets? Open the PDF in each folder and click Make a copy.
+
+LICENSE For use in one business. Not for resale, sharing or redistribution.
+
+The workbooks do arithmetic on the numbers you enter. They are not financial, tax or business advice.
+
+QUESTIONS Email hello@methodandmeasure.com. If a file will not open, I will help you get it working.`,
+	},
+);
+
 export const shopGroups: { key: Product["group"]; title: string }[] = [
 	{ key: "food", title: "Food costing" },
 	{ key: "bar", title: "Bar costing" },
+	{ key: "bundle", title: "Food and bar together" },
 	{ key: "services", title: "Pricing your services" },
 	{ key: "setup", title: "Done for you" },
 ];
